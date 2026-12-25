@@ -1,0 +1,10 @@
+{
+  "channel": "stable",
+  "status": "pending",
+  "candidate_version": "0.71",
+  "version": "",
+  "url": "",
+  "sha256": "",
+  "size": 0,
+  "message": "Kein freigegebenes vollständiges Downgrade-Paket verfügbar. Installation gesperrt."
+}
