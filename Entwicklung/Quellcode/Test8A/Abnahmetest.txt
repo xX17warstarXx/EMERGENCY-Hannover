@@ -1,0 +1,13 @@
+Hannover 0.71.1 Test8A - Abnahme
+[ ] Rollback Test7 erfolgreich
+[ ] Kompilierung / Installation erfolgreich
+[ ] Spiel und Hannover-Karte laden
+[ ] Fenster bleibt kompakt und einklappbar
+[ ] MAP8 WORLD manager vorhanden oder fehlt (Log)
+[ ] MAP8 WORLD id=0/1 vorhanden oder fehlt (Log)
+[ ] MAP8 RAIL placed_entities im Log
+[ ] MAP8 RAIL SAMPLE Ergebnis oder skip im Log
+[ ] MAP8 audit complete im Log
+[ ] TLF blockiert bei fehlenden Voraussetzungen
+[ ] Spiel beendet sich ohne Absturz
+Bitte %TEMP%\Hannover-0711-Test8A.log senden.

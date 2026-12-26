@@ -1,0 +1,22 @@
+{
+  "package": "hannover_pooltest",
+  "contentHash": "FF6AB55F375451F0431EF0A95757EC2AC9DE5EA966FFC9C8C858AF1079C06137",
+  "files": [
+    {
+      "path": "em5_unitpool/default/hannover_test_units.json",
+      "sha256": "B1D64767F491FA26EEA91B22EFA7741160C6E0877CFEF5840BE1FC2D839485F1",
+      "assetId": "2138711081",
+      "assetIdHex": "000000007F7A2429"
+    },
+    {
+      "path": "em5_eventpool/freeplay/hannover_test_events.json",
+      "sha256": "5273CCACEBCC1F2E21331AF3C26EAED7EEDD4BD3DB5B8CED575567F356E4C56A",
+      "assetId": "2138711082",
+      "assetIdHex": "000000007F7A242A"
+    },
+    {
+      "path": "asset_package.bin",
+      "sha256": "16A43ED823030CF0A95444A75070F5057B58532999CF082B6EF1A02C3D76483C"
+    }
+  ]
+}

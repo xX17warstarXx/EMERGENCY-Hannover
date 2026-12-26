@@ -1,0 +1,62 @@
+HANNOVER - Kartenentwicklung nach Test 8A
+
+VERIFIZIERTE BESTANDSDATEN
+- Nutzerarchiv Stable 0.71 enthaelt h56_railway.mesh (137570 B),
+  h56_railway.material, h56_railway.json, registrierten Derived-DDS.
+- Gleismesh: Asset 2109877579; Prefab 2109877580; Material 2109877577;
+  Derived-DDS Asset 2109877578. Material referenziert den vorhandenen DDS.
+- DDS ist 96x16, dekodierbar, vollstaendig undurchsichtig (Alpha=255).
+- Ogre-Geometrie der Schienen: 4146 Vertices, Hoehe aller Vertices
+  lokal Y=0,24 m, X/Z jeweils bis +/-2500 m. Acht reale Messpunkte
+  sind in RailSamples.h enthalten. Autortransform noch nicht bekannt.
+- Strassenmesh h56_highway: lokale Y=0,20 m; kein nativer AI-Strassennetz-
+  Nachweis allein durch Mesh-Geometrie.
+- Map-Asset 2109877558 (1735 B); 7 Prefabs liegen im Paket, jedoch
+  sind keine eigenen FRW5-Prefabs oder Freeplay-Pool-Assets vorhanden.
+- SDK: WorldModelManager::isLegalWorldId ist direkte Existenzpruefung.
+  NavigationMap 0 = STREET_NETWORK, 1 = FREE_GROUND_AREA.
+  NavigationMapGeneratorTool und StreetNetworkTool sind Editorwerkzeuge.
+  StreetNetworkConverter verarbeitet native StreetNetwork-Komponenten,
+  nicht beliebige visuelle Dreiecksmeshes.
+
+ENTWICKLUNGSPHASEN
+A - TEST 8A, NUR LESEN
+  Originalbasis nach Rollback neu installieren; Karte laden; Log senden.
+  Wenn Rail-Instanz fehlt, vorhandenes Hannover-Prefab im World Builder
+  suchen, NICHT noch eine zweite Instanz platzieren, bevor die Szene
+  nicht eindeutig inspiziert wurde.
+  Falls Rail existiert: Position/Rotation/Scale gegen den vorhandenen
+  h56_highway-Transform vergleichen; beide Geometrien nutzen denselben
+  lokalen X/Z-Bereich. Wenn ein Messpunkt vergraben ist, im Editor an
+  diesem Punkt pruefen, wie die Schienen an die Terraingelaendehoehe
+  angepasst werden koennen. Kein globaler willkuerlicher Y-Offset.
+
+B - SEPARATER KARTEN-ARBEITSSTAND
+  Vor dem Speichern im Editor komplette Kopie der Hannover-Basis ausserhalb
+  von data sichern. Originalprojekt und Arbeitsstand niemals gleichzeitig
+  unter data mounten (kollidierende Asset-IDs). Die einzelnen Schritte
+  im Windows-World-Builder gemeinsam anhand des aktuellen UI verifizieren.
+  Erst eine kleine funktionsfaehige FRW5-Testausfahrt statt die gesamte
+  Stadt in einem Schritt navigierbar zu machen.
+  Eigene FRW5-Geometrie und Stellplatzpositionen auf Originalreferenzen
+  abstimmen; noch kein finales Gebaeude in diesem Paket enthalten.
+  Native StreetNetwork-Knoten und -Verbindungen fuer die Ausfahrt
+  autoren. Mit dem im SDK belegten NavigationMapGeneratorTool die Maps
+  IDs 0 (Strasse) und 1 (Boden) passend erzeugen/exportieren. Keine leeren
+  Platzhalterwelten erstellen: Existenz alleine beweist keine Fahrt.
+  Hafen-/Wasser-, Helikopter- und weitere Welten separat nach Bedarf.
+
+C - FREEPLAY UND ABNAHME
+  Eigene Event- und UnitPool-Assets mit den erwarteten Hannover-Schluesseln
+  ueber die korrekte Asset-Registrierung hinzufuegen. Die konkrete JSON-
+  Struktur muss anhand lokaler Referenzdefinitionen verifiziert werden.
+  TLF-OrderInfo eindeutig aufloesen, lokalem Spieler korrekt zuordnen,
+  Stellplatz mit nativer Strasse verbinden, dann ausruecken lassen.
+  Fahrzeugauswahl/Steuerung, Kollision, Fahrt und Kartenneuladen testen.
+
+D - GLEISE
+  Visuelles Modell und native Bahn-/Stadtbahnlogik getrennt betrachten.
+  Sichtbare Schienen sind noch kein befahrbares Schienennetz.
+
+Keine Kartenmutation in Test8A. SDK-Header und Spielassets sind nicht
+im Paket enthalten; sie werden lediglich auf dem lokalen PC referenziert.

@@ -1,0 +1,35 @@
+{
+  "packageHash": "A44CE7849FC7F110D6073692F16A779040C7A00CD71F04451F613D7C8953F49B",
+  "models": [
+    {
+      "name": "h56_railway.mesh",
+      "oldHash": "53BA17316FA26AAF19531933FDFC71CA5E4E9FCAE139D341EFEB9BCDA8E4A38E",
+      "newHash": "F4C06516E4A0EA5F2FA5102332B1948ADBF3333B935FC34A16F44DF22483F8F3",
+      "sourceHash": "E4234BBE91DB6FCA7822A425E81E8255688ED4E491B9616EDE658690345E80A5",
+      "size": 137570,
+      "vertices": 4146,
+      "triangles": 3548,
+      "exactMatches": 10639,
+      "nearMatches": 5,
+      "maxPositionDeltaMeters": 6.103515625e-05,
+      "oldOutOfRange": 59,
+      "oldZeroIndices": 10337,
+      "sourceTriangles": 3548
+    },
+    {
+      "name": "h56_waterway.mesh",
+      "oldHash": "69E9EB09FBF1C7E3D0D58F72DE3B55D883506C232BA37D78F4D00CF13518466E",
+      "newHash": "C1207BC0A2C3765DF36062AB7A7650A66FD1F5E061BC3761C9EC9F4D69503EAF",
+      "sourceHash": "867D97648DD46836596782AB4F6EFD11ECC845DD5EB3028287C6F3AE78FA130C",
+      "size": 64400,
+      "vertices": 1935,
+      "triangles": 1671,
+      "exactMatches": 5013,
+      "nearMatches": 0,
+      "maxPositionDeltaMeters": 0,
+      "oldOutOfRange": 3,
+      "oldZeroIndices": 4933,
+      "sourceTriangles": 1671
+    }
+  ]
+}

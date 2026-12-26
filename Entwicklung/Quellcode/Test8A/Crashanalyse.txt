@@ -1,0 +1,72 @@
+CRASHANALYSE - Hannover 0.71.1 Test 6 -> Test 7
+Quellen:
+- EMERGENCY5_error_report_261225-234708.zip (crashdump.dmp, errorlog.xml, QSF-Log)
+- Hannover-0711-Test6.log
+- Hannover-0.71.1-Test6-FontAndVehicleFix.zip
+- Hannover-SDK-Analyse.zip und Hannover-Test6-Analyse.zip
+
+1. Minidump
+MDMP, 9 Streams. Exception Stream 6: 0xC0000005 (READ access violation).
+Exception address: 0x00007FFC2F380B67.
+Read target:       0x00007FFCFC1655EC.
+Module list: hannover_bridge.dll base 0x00007FFC2F370000, size 0x31000.
+Exception RVA: 0x10B67.
+BugTrap XML: Fleet52::spawnPrototype, Fleet.h line 61, offset 47.
+Native plugin log ended at ORDERINFO TLF candidate key=1884708819.
+The selected-prefab log was never completed; create() was not reached
+according to the report location and last successfully flushed log.
+
+Faulty source at line 61:
+  runtime47("ORDERINFO selected prefab="+order->getPrefab().getLocalAssetId());
+SDK: AssetProxy::getLocalAssetId() returns LocalAssetId, typedef uint32.
+C++ interprets this as pointer arithmetic on the literal; constructing
+the std::string then attempts to read an invalid address.
+Corrected to explicit std::to_string(localId). The dump and source
+strongly corroborate this root cause. No PDB/native debugger was available;
+the source location comes from the BugTrap report.
+
+2. Separate map initialization problems
+QSF log confirms loading em5/map/default/hannover.bin, 7 started map
+entities (this is not a count of the visually rendered objects).
+Game mode: em5::FreeplayGameMode.
+- hannover_freeplay_eventpool unknown; fallback to default.
+- hannover_freeplay_unitpool unknown; fallback to default.
+- ground map update failed for IDs 256 and 65536.
+- unknown world model ID 1; free-ground navigation update failed.
+- unknown world model ID 0; "Failed to startup game".
+- "Game startup finished" nevertheless printed afterwards.
+
+SDK em5/ai/NavigationMaps.h assigns IDs 0 = STREET_NETWORK and
+1 = FREE_GROUND_AREA. Ground-map IDs 256 and 65536 are separate from
+the world model IDs; no speculative mapping or fabricated assets.
+The reported map startup failure precedes the UI click. Default-pool
+fallback does not prove that the local player and navigation are usable.
+Missing registry entries do not alone prove assets are absent on disk:
+asset registration, mapping, names and map export must be investigated.
+
+The supplied SDK archive contains em5 and qsf headers but not qsf_ai
+worldModel headers. Direct verified world model existence lookup is not
+available from these inputs; Test7 listens to QSF LogSystem::NewMessage,
+requires observed Hannover startup begin/end with no observed startup
+error or matching navigation/pool errors, then checks the event and unit
+pool registries for non-empty named pools. If evidence is absent, spawn
+is blocked. Existing 0.71 startup should therefore remain blocked.
+This is a conservative safety gate, not a reconstruction of world models.
+Diagnose-Karte.ps1 inventories local map, pool and SDK evidence read-only.
+Next real map fix: verify correct pool definitions, registration in asset
+packages and freeplay selection, then create/export navigable ground and
+street world models through the original map authoring pipeline.
+
+3. Layout
+Test6 fixed the document at 540 x 620 and board min-height at 350, so
+removing content still left a large input/background area.
+Test7 uses body/board 340px wide, auto height, transparent outer container,
+a 32px header (320px content + 2 x 10px padding), 324px content + 16px
+padding, dynamic content height capped at 380px. Collapsing physically
+removes the content subtree and sets both document and board to 32px.
+LibRocket layout and hit testing must still be verified in the Windows game.
+
+4. Scope
+No Stable 0.71 asset, GitHub release, Launcher, original game files,
+SDK binaries or game maps altered. No proprietary game assets bundled.
+Only local development-source plugin package created.

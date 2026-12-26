@@ -1,0 +1,36 @@
+{
+  "Format": {
+    "Type": "em5_unitpool",
+    "Version": "1"
+  },
+  "UnitPool": {
+    "hannover_freeplay_unitpool": {
+      "RW": "0",
+      "TLF": "1",
+      "DeKon-P": "0",
+      "DLK": "0",
+      "FLB": "0",
+      "TFMB": "0",
+      "KF": "0",
+      "TFD": "0",
+      "TFT": "0",
+      "RW_Historic": "0",
+      "NEF": "0",
+      "RTW": "0",
+      "RHC": "0",
+      "RHF": "0",
+      "IMT": "0",
+      "STW": "0",
+      "MTW": "0",
+      "PHF": "0",
+      "PHC": "0",
+      "SEKHC": "0",
+      "TFSEKD": "0",
+      "TSEKR": "0",
+      "ASF": "0",
+      "EKW": "0",
+      "BFZ": "0",
+      "BHC": "0"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "name": "h56_railway.mesh",
+      "path": "content/mesh/default/h56_railway.mesh",
+      "oldHash": "53BA17316FA26AAF19531933FDFC71CA5E4E9FCAE139D341EFEB9BCDA8E4A38E",
+      "newHash": "518CC575EADFBA9BE418E72F77DCD778524B23D3BC9A434936640C17EF234CE4",
+      "registryBefore": "53ba17316fa26aaf19531933fdfc71ca5e4e9fcae139d341efeb9bcda8e4a38e",
+      "triangles": 22616,
+      "assetId": 2109877579,
+      "offset": 102052
+    },
+    {
+      "name": "h56_waterway.mesh",
+      "path": "content/mesh/default/h56_waterway.mesh",
+      "oldHash": "69E9EB09FBF1C7E3D0D58F72DE3B55D883506C232BA37D78F4D00CF13518466E",
+      "newHash": "C1207BC0A2C3765DF36062AB7A7650A66FD1F5E061BC3761C9EC9F4D69503EAF",
+      "registryBefore": "0344d1d1246c638fa363b55f6825b0a1621be4deae733eb480b072958be5eb96",
+      "triangles": 1671,
+      "assetId": 2109877584,
+      "offset": 102686
+    },
+    {
+      "name": "asset_package.bin",
+      "path": "content/asset_package.bin",
+      "oldHash": "A44CE7849FC7F110D6073692F16A779040C7A00CD71F04451F613D7C8953F49B",
+      "newHash": "9BB99EF60D7DA1F92B6955365331295640C72B2E3811AC6E6ADCEA7B0FF31A7E"
+    }
+  ]
+}
