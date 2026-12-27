@@ -1,0 +1,39 @@
+name: Publish Map Release
+on:
+  push:
+    branches: [main]
+    paths:
+      - manifest.json
+      - .github/workflows/release-map.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: map-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and publish map
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -er .version manifest.json)"
+          [[ "$version" =~ ^0\.[0-9]+\.[0-9]+$ ]]
+          test "$(jq -er .channel manifest.json)" = "test"
+          archive="map-releases/Hannover-$version-FRW5.zip"
+          expected="$(jq -er .sha256 manifest.json)"
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          echo "$expected  $archive" | sha256sum --check
+          test "$(stat -c %s "$archive")" = "$(jq -er .size manifest.json)"
+          unzip -t "$archive"
+          tag="map-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; no assets overwritten."
+            exit 0
+          fi
+          gh release create "$tag" "$archive" --target "$GITHUB_SHA" --title "EMERGENCY Hannover Kartenstand $version – FRW5" --notes-file map-releases/0.79.0.md --prerelease --latest=false

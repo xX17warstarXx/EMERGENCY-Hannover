@@ -1,7 +1,7 @@
 {
-  "version": "0.40.1",
-  "url": "https://raw.githubusercontent.com/xX17warstarXx/EMERGENCY-Hannover/main/launcher-releases/Hannover-Launcher-0.40.1-Windows.zip",
-  "sha256": "f954236c468db355ab2e781a40d7ecfcb2bd00d7c432b007e0319054e8b9ddde",
-  "size": 6108368,
+  "version": "0.40.2",
+  "url": "https://raw.githubusercontent.com/xX17warstarXx/EMERGENCY-Hannover/main/launcher-releases/Hannover-Launcher-0.40.2-Windows.zip",
+  "sha256": "d2a69040a7353a3db0a38abca3098f8115fd6a4d8a63c5a53040d068a945d0cd",
+  "size": 6117843,
   "channel": "launcher"
 }
