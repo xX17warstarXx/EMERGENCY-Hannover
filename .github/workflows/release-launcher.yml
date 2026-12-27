@@ -1,0 +1,41 @@
+name: Publish Launcher Release
+on:
+  push:
+    branches: [main]
+    paths:
+      - launcher-manifest.json
+      - .github/workflows/release-launcher.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: launcher-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and publish Launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -er .version launcher-manifest.json)"
+          [[ "$version" =~ ^0\.[0-9]+\.[0-9]+$ ]]
+          suffix="$version"
+          if [[ "$suffix" == *.0 ]]; then suffix="${suffix%.0}"; fi
+          archive="launcher-releases/Hannover-Launcher-$suffix-Windows.zip"
+          source="launcher-releases/Hannover-Launcher-$suffix-Quellcode.zip"
+          test -f "$archive" && test -f "$source"
+          expected="$(jq -er .sha256 launcher-manifest.json)"
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          echo "$expected  $archive" | sha256sum --check
+          test "$(stat -c %s "$archive")" = "$(jq -er .size launcher-manifest.json)"
+          tag="launcher-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; no assets overwritten."
+            exit 0
+          fi
+          gh release create "$tag" "$archive" "$source" --target "$GITHUB_SHA" --title "EMERGENCY Hannover Launcher $version" --notes "Launcher $version – separater GitHub-Updatekanal. Windows-Testversion; einmalige Installation ab 0.40.1 erforderlich. Kartenrelease bleibt unabhängig." --prerelease --latest=false
