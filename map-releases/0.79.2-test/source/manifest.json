@@ -1,0 +1,18 @@
+[
+  {
+    "path": "content/mesh/default/h56_building.mesh",
+    "old": "4b8dd0a281b3635355dbb90e3e8ad9f80020b504e718c35d18618987eeb28086",
+    "new": "a87d902cef3779dd53c70087e1ba62f0f58b86e2e9073494f6024aca5b8a86f8",
+    "delta": true
+  },
+  {
+    "path": "content/texture/_derived/_material_0_crgb_aa_2138711201_1_18446744073709551615_1_18446744073709551615_1.dds",
+    "old": "c36be0b7da286eb44d55498ca840193381676dd457b206008de7309809fad74d",
+    "new": "b83ea639ec5f2f7f7da8579f71c37c4031df458f88147b288f84b262d8073ef9"
+  },
+  {
+    "path": "content/asset_package.bin",
+    "old": "16638bcb70bcd2b92484b1b689e169242e6fdc7e8547a67d39a36ffc9d51af1e",
+    "new": "4123e1c381338fe6cb23e16f3314b7b9b44cc6dc22d224d621423beb2103605c"
+  }
+]
