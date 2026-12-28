@@ -1,0 +1,34 @@
+name: Verify 0.79.1 local patch and rollback
+on:
+  push:
+    branches: [test/0.79.1-frw5-minimap]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test full installation, patch and rollback without publishing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          gh release download map-v0.79.0-full --pattern Hannover-0.79.0-FRW5-Vollinstallation.zip --dir build
+          python -m zipfile -e launcher-releases/Hannover-Launcher-0.40.2-Quellcode.zip build/launcher
+          cp map-releases/0.79.1-test/source/visual0791_test.go build/launcher/
+          cd build/launcher
+          export GO111MODULE=off
+          export HANNOVER_FULL="$(cygpath -aw ../Hannover-0.79.0-FRW5-Vollinstallation.zip)"
+          export HANNOVER_PATCH="$(cygpath -aw ../../map-releases/0.79.1-test/Hannover-0.79.1-FRW5-Minimap-Test.zip)"
+          go test -v -run '^TestVisual0791$' .
