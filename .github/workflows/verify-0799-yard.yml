@@ -1,0 +1,50 @@
+name: Verify 0.79.9 yard patch
+on:
+  push:
+    branches: [test/0.79.9-hof-navigation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check corrected controller Python discovery
+        shell: powershell
+        run: |
+          Expand-Archive -LiteralPath 'map-releases/0.79.8-test/Hannover-0.79.8-Falttorsteuerung-SDK-Test.zip' -DestinationPath 'build-controller'
+          $env:EMERGENCY_HANNOVER_PYTHON = 'C:\nonexistent\python.exe'
+          & 'build-controller/Python-Start.ps1' -CheckOnly
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify linker project configuration
+        shell: powershell
+        run: python build-controller/Linker_test.py
+      - name: Test installation and rollback with real launcher
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          gh release download map-v0.79.0-full --pattern Hannover-0.79.0-FRW5-Vollinstallation.zip --dir build
+          python -m zipfile -e launcher-releases/Hannover-Launcher-0.40.2-Quellcode.zip build/launcher
+          cp map-releases/0.79.9-test/source/yard0799_test.go build/launcher/
+          cd build/launcher
+          export GO111MODULE=off
+          export HANNOVER_FULL="$(cygpath -aw ../Hannover-0.79.0-FRW5-Vollinstallation.zip)"
+          export HANNOVER_PRIOR="$(cygpath -aw ../../map-releases/0.79.1-test/Hannover-0.79.1-FRW5-Minimap-Test.zip)"
+          export HANNOVER_0793="$(cygpath -aw ../../map-releases/0.79.3-test/Hannover-0.79.3-FRW5-Wappen-Test.zip)"
+          export HANNOVER_0794="$(cygpath -aw ../../map-releases/0.79.4-test/Hannover-0.79.4-Strassen-Navigation-Test.zip)"
+          export HANNOVER_0795="$(cygpath -aw ../../map-releases/0.79.5-test/Hannover-0.79.5-Verkehr-Test.zip)"
+          export HANNOVER_0796="$(cygpath -aw ../../map-releases/0.79.6-test/Hannover-0.79.6-Spurfuehrung-Test.zip)"
+          export HANNOVER_0797="$(cygpath -aw ../../map-releases/0.79.7-test/Hannover-0.79.7-FRW5-Hallen-Tore-Test.zip)"
+          export HANNOVER_0798="$(cygpath -aw ../../map-releases/0.79.8-test/Hannover-0.79.8-Falttore-Test.zip)"
+          go test -v -run '^TestFolding0798

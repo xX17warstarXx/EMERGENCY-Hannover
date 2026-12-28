@@ -1,0 +1,20 @@
+{
+  "road_height": 0.26,
+  "previous_yard_height": 0.315,
+  "new_yard_height": 0.257,
+  "removed_slab_and_marking_triangles": 70,
+  "new_yard_triangles": 54,
+  "unchanged_map_entities": 170,
+  "lane_world_0": {
+    "new_nodes": 6,
+    "new_directed_lanes": 16,
+    "height_adjusted_lanes": 62,
+    "unchanged_public_lanes": 9577
+  },
+  "lane_world_1": {
+    "new_nodes": 6,
+    "new_directed_lanes": 16,
+    "height_adjusted_lanes": 70,
+    "unchanged_public_lanes": 0
+  }
+}
