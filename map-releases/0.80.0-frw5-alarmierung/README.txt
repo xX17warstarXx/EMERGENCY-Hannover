@@ -1,6 +1,6 @@
-EMERGENCY HANNOVER – 0.80.0 FRW 5 / Alarmierung – SDK-TEST FIX1
+EMERGENCY HANNOVER – 0.80.0 FRW 5 / Alarmierung – SDK-TEST FIX2
 ======================================================
-Voraussetzung: 0.79.10 Hofmarkierungen, funktionsfaehige 0.79.8 Torsteuerung,
+Voraussetzung: 0.79.10 Hofmarkierungen oder 0.79.11 Baeume, funktionsfaehige 0.79.8 Torsteuerung,
 Windows, bisheriges EM5 SDK, MSBuild und Python 3.8+. Kein Launcher-Release.
 
 FIX1 (Compiler)
@@ -9,6 +9,14 @@ FIX1 (Compiler)
 - Keine Aenderung an Fahrzeugen, UI, Karte oder Spawnlogik.
 - Kein Rollback noetig, wenn der vorige Build vor der DLL-Installation scheiterte.
 
+FIX2 (Darstellung)
+- Eigenes eingebettetes DejaVu Sans Schrift-Subset (Lizenz beiliegend), wenn die lokale SDK-Memory-API passt.
+- Explizite Schriftgroesse und Pixelposition fuer jede Schaltflaeche, kein Inline-Block.
+- Erst nach Klick auf Neues Menue aktivieren wird das alte Fenster ausgeblendet.
+- F7 stellt das Standardfenster wieder her; im Spiel ohne lesbare Schrift sofort F7 nutzen.
+- Ein bereits installiertes 0.80.0 Plugin zuerst mit Alarmierung-Rollback.cmd entfernen.
+- 0.79.11 Baum-Patch wird optional unterstuetzt.
+
 INSTALLATION
 1. ZIP vollstaendig entpacken; EM20 und Editor schliessen.
 2. Alarmierung-Installieren.cmd starten. Das Skript prueft den Registry-Hash,
@@ -16,8 +24,7 @@ INSTALLATION
    Vorhandene Karte, Navigation, Bridge, Falttore und Spiel-Assets bleiben erhalten.
 3. Build erfolgreich? Neues Spiel auf Hannover beginnen, KEINEN alten Spielstand laden.
 4. Neues Fenster pruefen: Alarm / Feuerwehr; Rettungsdienst; Filter, Stichworte,
-   Seitenwechsel und Zusammenklappen. Originalfenster wird nur bei erfolgreichem
-   Rendern verborgen; 'Standardmenue / Notfall' stellt es fuer diese Sitzung wieder her.
+   Seitenwechsel und Zusammenklappen. Das Originalfenster bleibt bis zum Klick auf 'Neues Menue aktivieren' sichtbar. F7 oder 'Notfall / F7' stellt es fuer diese Sitzung wieder her.
 5. ERST EIN FAHRZEUG (DLK oder RTW) waehlen und Alarmieren klicken.
    Die Engine muss das Fahrzeug am zugewiesenen Vorplatz erkennen und es muss
    steuerbar sein. Danach HLF als TLF-Ersatz testen, falls angezeigt.

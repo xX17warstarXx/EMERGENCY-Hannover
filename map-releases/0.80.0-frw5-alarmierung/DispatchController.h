@@ -3,6 +3,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#pragma comment(lib,"user32.lib")
 // WinGDI defines TRANSPARENT as an integer. QSF exposes Color4::TRANSPARENT.
 // Shield ALL SDK headers, including the transitive Game/Player headers.
 #pragma push_macro("TRANSPARENT")
@@ -43,6 +44,11 @@
 #include <Rocket/Core/ElementDocument.h>
 #include <Rocket/Core/Event.h>
 #include <Rocket/Core/EventListener.h>
+#include "HannoverFontMode.h"
+#if HANNOVER_FONT_MEMORY
+#include <Rocket/Core/FontDatabase.h>
+#include "HannoverFontData.h"
+#endif
 #pragma warning(pop)
 #include <string>
 #include <vector>
@@ -62,6 +68,7 @@ struct HannoverDispatch : Rocket::Core::EventListener {
  State states[SLOT_COUNT];
  Rocket::Core::ElementDocument* doc=nullptr;
  bool expanded=true, stockHidden=false, keywords=false, failed=false;
+ bool stockConfirmed=false,customFont=false,fontTried=false;
  unsigned tab=0,page=0;
  int pending=-1;
  float elapsed=0,refresh=0;
@@ -81,7 +88,7 @@ struct HannoverDispatch : Rocket::Core::EventListener {
  void start(const qsf::MessageParameters&){
   job.unregister();reset();job.registerAt(em5::Jobs::SIMULATION_LOGIC,boost::bind(&HannoverDispatch::tick,this,_1));
  }
- void reset(){ for(unsigned i=0;i<SLOT_COUNT;++i)states[i]=State();pending=-1;queue.clear();prior.clear();seenOrders.clear();expanded=true;keywords=false;failed=false;tab=page=0;filter.clear();info.clear();cache.clear();action.clear();refresh=0; }
+ void reset(){ stockConfirmed=false; for(unsigned i=0;i<SLOT_COUNT;++i)states[i]=State();pending=-1;queue.clear();prior.clear();seenOrders.clear();expanded=true;keywords=false;failed=false;tab=page=0;filter.clear();info.clear();cache.clear();action.clear();refresh=0; }
  void ProcessEvent(Rocket::Core::Event& ev) override {
   for(auto* e=ev.GetTargetElement();e&&e!=doc;e=e->GetParentNode()){
    std::string id=e->GetId().CString();if(!id.empty()&&id!="panel"){if(action.empty())action=id;ev.StopPropagation();return;}
@@ -173,65 +180,100 @@ struct HannoverDispatch : Rocket::Core::EventListener {
   }
   if(elapsed>90.f){states[i].blocked=true;pending=-1;queue.clear();info="Keine eindeutige Spawn-Bestaetigung. Weitere Auftraege gestoppt.";log(info);}
  }
- static std::string button(const std::string& id,const std::string& label,bool on=false){
-  return "<div id='"+id+"' class='btn"+(on?" active":"")+"'>"+label+"</div>";
+ const char* fontFamily() const { return customFont?"HannoverUI":"Delicious"; }
+ bool loadFont(){
+  if(fontTried)return customFont;fontTried=true;
+#if HANNOVER_FONT_MEMORY == 2
+  customFont=Rocket::Core::FontDatabase::LoadFontFace(Rocket::Core::FontDatabase::FreeType,HANNOVER_UI_FONT,int(sizeof(HANNOVER_UI_FONT)),"HannoverUI",Rocket::Core::Font::STYLE_NORMAL,Rocket::Core::Font::WEIGHT_NORMAL);
+#elif HANNOVER_FONT_MEMORY == 1
+  customFont=Rocket::Core::FontDatabase::LoadFontFace(HANNOVER_UI_FONT,int(sizeof(HANNOVER_UI_FONT)),"HannoverUI",Rocket::Core::Font::STYLE_NORMAL,Rocket::Core::Font::WEIGHT_NORMAL);
+#endif
+  log(customFont?"FONT HannoverUI registered":"FONT Delicious fallback; original menu remains until click confirmation");
+  return customFont;
+ }
+ std::string escape(const std::string& str){
+  std::string o;
+  for(char c:str){if(c=='&')o+="&amp;";else if(c=='<')o+="&lt;";else if(c=='>')o+="&gt;";else if(c=='\'')o+="&apos;";else if(c=='"')o+="&quot;";else o+=c;}return o;
+ }
+ std::string area(const std::string& id,const std::string& label,int x,int y,int w,int h,const char* bg,const char* fg,int size=15,const char* align="left"){
+  // RCSS compatibility: only explicit absolute geometry, no inline-block, spans,
+  // inheritance assumptions, flexbox, or CSS shorthand borders.
+  return "<div id='"+escape(id)+"' style='position:absolute;left:"+std::to_string(x)+"px;top:"+std::to_string(y)+"px;width:"+std::to_string(w)+"px;height:"+std::to_string(h)+"px;line-height:"+std::to_string(h)+"px;font-family:"+fontFamily()+";font-size:"+std::to_string(size)+"px;font-weight:normal;color:"+fg+";background-color:"+bg+";text-align:"+align+";'>"+escape(label)+"</div>";
+ }
+ std::string btn(const std::string& id,const std::string& label,int x,int y,int w,bool on=false){
+  return area(id,label,x,y,w,30,on?"#a22c33":"#3f4348","#ffffff",14,"center");
  }
  bool makeDoc(){
   if(doc)return true;auto* hud=em5::EmergencyGui::getInstanceSafe().tryGetIngameHud();if(!hud)return false;
   auto* bar=hud->getVehicleOrderBar();if(!bar||!bar->getRocketCoreElementDocument())return false;
-  doc=bar->getGuiContext().getRocketCoreContext().LoadDocumentFromMemory(R"RML(<rml><head><title>Hannover 080 Alarmierung</title><style>
-body {position:absolute;left:34px;top:76px;width:760px;font-family:Delicious;font-size:15px;color:#eeeae2;background-color:#202328;}
-#panel {padding:14px;border-top:5px #ca3138;}
-.head {font-size:23px;color:#fff4e6;margin-bottom:8px;}
-.note {color:#b4b1a9;font-size:13px;margin:6px 0;}
-.btn {display:inline-block;padding:8px 11px;background-color:#414347;margin:2px;color:#eeeae2;}
-.btn:hover {background-color:#626267;}
-.active {background-color:#9c3037;color:#fff4e6;}
-.line {display:block;padding:7px;margin:3px 0;background-color:#2d3035;border-left:3px #57595c;}
-.selected {background-color:#483237;border-left:3px #f1b3a5;}
-.status {display:inline-block;width:36px;color:#eeeae2;background-color:#56575a;text-align:center;padding:4px;}
-.ready {background-color:#357550;} .waiting {background-color:#aa743b;} .out {background-color:#375d91;}
-.calls {display:inline-block;width:204px;padding-left:9px;} .types {display:inline-block;width:116px;color:#f3e5d6;}
-.location {display:inline-block;color:#b9b8b2;width:150px;}
-</style></head><body><div id="panel">HANNOVER</div></body></rml>)RML");
-  if(!doc)return false;doc->AddEventListener("click",this);doc->Show(0);return true;
+  loadFont();
+  std::string rml="<rml><head><title>Hannover Alarmierung 080 Fix2</title><style>body {position:absolute;left:34px;top:76px;width:740px;height:560px;background-color:#202328;font-family:"+std::string(fontFamily())+";font-size:15px;color:#ffffff;} #panel {position:absolute;left:0px;top:0px;width:740px;height:560px;}</style></head><body><div id='panel'></div></body></rml>";
+  doc=bar->getGuiContext().getRocketCoreContext().LoadDocumentFromMemory(rml.c_str());
+  if(!doc)return false;
+  doc->SetProperty("font-family",fontFamily());doc->AddEventListener("click",this);doc->Show(0);log("RML document created (fixed geometry)");
+  return true;
  }
  void render(qsf::Map& map,em5::Player& player,const std::vector<const em5::OrderInfo*>& orders){
   auto* panel=doc->GetElementById("panel");if(!panel)return;
-  std::string h=button("toggle",expanded?"ALARM ZUKLAPPEN":"ALARM / HANNOVER OEFFNEN",true);
+  std::string h=area("header-bg","",0,0,740,42,"#a22c33","#ffffff")+area("heading","ALARM HANNOVER / WACHE 05",12,0,425,42,"#a22c33","#ffffff",19);
+  h+=btn("toggle",expanded?"Einklappen":"Oeffnen",482,6,118);
+  h+=btn("restore","Notfall / F7",607,6,125);
+  int height=42;
   if(expanded){
-   h+="<div class='head'>LEITSTELLE HANNOVER / WACHE 05</div>";
    const char* tabs[]={"Feuerwehr","Rettungsdienst","Polizei","Sonstige"};
-   for(unsigned j=0;j<4;++j)h+=button("tab"+std::to_string(j),tabs[j],tab==j);
-   h+="<div>"+button("station","Wache 05",!keywords)+button("keywords","Stichworte",keywords)+button("restore","Standardmenue / Notfall")+"</div>";
-   if(keywords)h+="<div>"+button("lz","Loeschzug 5")+button("rd","RTW")+button("tech","Technische Hilfe")+"</div>";
+   for(unsigned j=0;j<4;++j)h+=btn("tab"+std::to_string(j),tabs[j],12+j*179,51,169,tab==j);
+   h+=btn("station","Wache 05",12,88,134,!keywords)+btn("keywords","Stichworte",153,88,135,keywords)+btn("activate",stockHidden?"Menue aktiv":"Neues Menue aktivieren",296,88,230,stockHidden);
+   int top=124;
+   if(keywords){h+=btn("lz","Loeschzug 5",12,top,160)+btn("rd","RTW",179,top,105)+btn("tech","Technische Hilfe",291,top,173);top+=37;}
    if(tab<2){
     std::set<std::string> types;for(unsigned i=0;i<SLOT_COUNT;++i)if(unsigned(FLEET[i].dept)==tab)types.insert(FLEET[i].type);
-    h+="<div>"+button("all","Alle",filter.empty());for(const auto& type:types)h+=button("f"+type,type,filter==type);h+="</div>";
-    unsigned count=0;for(unsigned i=0;i<SLOT_COUNT;++i)if(unsigned(FLEET[i].dept)==tab&&(filter.empty()||filter==FLEET[i].type))++count;
+    int xx=12,yy=top;
+    h+=btn("all","Alle",xx,yy,74,filter.empty());xx+=80;
+    for(const auto& type:types){
+     int w=(std::max)(72,int(type.size())*8+23);if(xx+w>728){xx=12;yy+=34;}
+     h+=btn("f"+type,type,xx,yy,w,filter==type);xx+=w+5;
+    }
+    top=yy+37;unsigned count=0;for(unsigned i=0;i<SLOT_COUNT;++i)if(unsigned(FLEET[i].dept)==tab&&(filter.empty()||filter==FLEET[i].type))++count;
     if(page*7>=count)page=0;
-    h+="<div class='note'>FRW 5 Roderbruch | "+std::to_string(count)+" Fahrzeuge | Einsatzmittel einzeln waehlen</div>";
-    unsigned index=0;
+    h+=area("count","FRW 5 Roderbruch / "+std::to_string(count)+" Fahrzeuge",12,top,710,23,"#202328","#e3e3df",14);top+=25;
+    unsigned index=0,display=0;
     for(unsigned i=0;i<SLOT_COUNT;++i){
      const auto& f=FLEET[i];auto& s=states[i];if(unsigned(f.dept)!=tab||(!filter.empty()&&filter!=f.type))continue;
      if(index++/7!=page)continue;auto* o=resolve(i,orders);
      bool ready=o&&s.marker&&!s.blocked&&!s.unit&&player.getUnitPool().isUnitAvailableInHQ(*o);
      std::string status=s.unit?"1":int(i)==pending?"C":ready?"2":"6";
-     std::string klass=s.unit?" out":int(i)==pending?" waiting":ready?" ready":"";
-     h+="<div id='v"+std::to_string(i)+"' class='line"+(s.selected?" selected":"")+"'><span class='status"+klass+"'>"+status+"</span><span class='calls'>"+f.call+"</span><span class='types'>"+f.type+"</span><span class='location'>"+f.place+"</span>"+(s.unit?"Auswaehlen":o?(o->getName()=="TLF"?"Ersatz TLF":"Modell "+o->getName()):"Modell fehlt")+"</div>";
+     const char* col=s.unit?"#375d91":int(i)==pending?"#aa743b":ready?"#357550":"#56575a";
+     const char* bg=s.selected?"#713239":"#30343a";std::string key="v"+std::to_string(i);
+     int y=top+display*34;display++;
+     h+=area(key,"",12,y,716,31,bg,"#ffffff");
+     // Unique suffixes preserve XML ID uniqueness; click() resolves the slot.
+     h+=area(key+"-status",status,16,y+2,37,27,col,"#ffffff",15,"center");
+     h+=area(key+"-call",f.call,61,y,228,31,bg,"#ffffff",15);
+     h+=area(key+"-type",f.type,293,y,116,31,bg,"#f0ebdc",15);
+     h+=area(key+"-place",f.place,413,y,161,31,bg,"#d4d4d0",13);
+     h+=area(key+"-model",s.unit?"Auswaehlen":o?(o->getName()=="TLF"?"Ersatz TLF":"Modell "+o->getName()):"Modell fehlt",578,y,147,31,bg,"#ffffff",13);
     }
-    if(count>7)h+=button("back","Zurueck")+button("next","Weiter")+"  Seite "+std::to_string(page+1);
-   }else h+="<div class='note'>Keine Hannoverschen Einsatzmittel fuer diesen Bereich eingerichtet.</div>";
+    top+=int(display)*34+5;
+    if(count>7){h+=btn("back","Zurueck",12,top,95)+btn("next","Weiter",114,top,95)+area("page","Seite "+std::to_string(page+1),220,top,200,30,"#202328","#e3e3df");top+=37;}
+   }else{h+=area("empty","Keine Einsatzmittel eingerichtet.",12,top,716,32,"#202328","#eeeeee");top+=38;}
    unsigned selected=0;for(const auto& s:states)if(s.selected)++selected;
-   h+="<div class='note'>2 HQ bereit / C Auftrag / 1 Fahrzeug erkannt / 6 nicht verfuegbar. Kein echter FMS-Status.</div>";
-   h+="<div>"+button("clear","Auswahl leeren")+button("alarm","ALARMIEREN ("+std::to_string(selected)+")",true)+"</div><div class='note'>"+info+"</div>";
+   h+=area("legend","2 HQ bereit   C Auftrag   1 Fahrzeug erkannt   6 nicht verfuegbar",12,top,716,26,"#202328","#e3e3df",13);
+   top+=30;h+=btn("clear","Auswahl leeren",12,top,146)+btn("alarm","ALARMIEREN ("+std::to_string(selected)+")",494,top,234,true);top+=36;
+   h+=area("info",info.empty()?"Fahrzeuge einzeln auswaehlen.":info,12,top,716,24,"#202328","#ffffff",13);
+   height=top+32;
   }
+  std::string hs=std::to_string(height)+"px";
+  panel->SetProperty("height",hs.c_str());doc->SetProperty("height",hs.c_str());
   if(h!=cache){panel->SetInnerRML(h.c_str());cache=h;}
-  if(panel->GetElementById("toggle")&&panel->GetOffsetHeight()>0)stock(false);
+  // Never suppress the stock UI on mere background rendering. Only a
+  // deliberate click on "Neues Menue aktivieren" can hide the existing UI.
+  if(stockConfirmed&&panel->GetElementById("toggle")&&panel->GetOffsetHeight()>0)stock(false);
  }
  void click(qsf::Map& map){
   std::string a;action.swap(a);
+  if(a.size()>1&&a[0]=='v'){auto dash=a.find('-');if(dash!=std::string::npos)a.resize(dash);}
   if(a=="toggle")expanded=!expanded;
+  else if(a=="activate"){stockConfirmed=true;info="Neues Alarmierungsmenue aktiv. F7 stellt Standardmenue wieder her.";log(info);}
   else if(a=="restore"){if(pending>=0){info="Bitte laufenden Auftrag abwarten.";return;}for(auto& s:states)if(s.marker){map.destroyEntityById(s.marker);s.marker=0;}stock(true);close();failed=true;queue.clear();return;}
   else if(a=="station"){keywords=false;filter.clear();page=0;}
   else if(a=="keywords"){keywords=true;filter.clear();page=0;}
@@ -257,6 +299,8 @@ body {position:absolute;left:34px;top:76px;width:760px;font-family:Delicious;fon
  void tick(const qsf::JobArguments& args){
   try{
    qsf::Map& map=QSF_MAINMAP;if(map.getGlobalAssetId()!=2109877558ULL||failed)return;
+   DWORD foregroundPid=0;GetWindowThreadProcessId(GetForegroundWindow(),&foregroundPid);
+   if(foregroundPid==GetCurrentProcessId()&&(GetAsyncKeyState(VK_F7)&1)){action="restore";}
    auto& g=em5::Game::getInstanceSafe();if(g.getPlayerManager().getAllPlayers().size()!=1)return;
    auto* player=em5::PlayerManager::getLocalPlayer();if(!player)return;
    refresh-=args.getSecondsPassed();if(refresh>0&&action.empty())return;float dt=.15f-refresh;if(dt<0.f)dt=0.f;refresh=.15f;

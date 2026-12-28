@@ -1,0 +1,19 @@
+{
+  "old_tree_triangles": 1404,
+  "new_tree_triangles": 38664,
+  "trees": 9,
+  "preserved_non_tree_vertices": 5959188,
+  "manifest": [
+    {
+      "path": "content/mesh/default/h56_building.mesh",
+      "old": "d6704449aa558161b23eec8e18bdea7a59c91380753dcafe6e4478417147080c",
+      "new": "aae812fe6446dcee8d1313a1da1b4d24ec05c379b90a0e507ba54f123f9c701c",
+      "delta": true
+    },
+    {
+      "path": "content/asset_package.bin",
+      "old": "cc7c74034c68436484b6b0cc3e9bb7240cee26e6c70321679d0d124c77ceb2b5",
+      "new": "875948161cd66ca641ff3917b25c634cd537ad92370175ac7cfffd0af2d58c17"
+    }
+  ]
+}
