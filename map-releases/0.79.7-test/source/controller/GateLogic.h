@@ -4,7 +4,7 @@
 namespace gate_logic {
 struct Gate { unsigned long long id; double x,y,z,yaw; bool initiallyOpen; };
 struct State { float progress=0.f, hold=0.f; };
-inline bool near(const Gate& g,double x,double y,double z){
+inline bool vehicleInGateZone(const Gate& g,double x,double y,double z){
  const double dx=x-g.x,dz=z-g.z;
  const double transverse=std::cos(g.yaw)*dx-std::sin(g.yaw)*dz;
  const double inward=std::sin(g.yaw)*dx+std::cos(g.yaw)*dz;

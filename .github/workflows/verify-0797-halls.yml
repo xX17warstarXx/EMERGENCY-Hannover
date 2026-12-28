@@ -20,7 +20,7 @@ jobs:
       - name: Check corrected controller Python discovery
         shell: powershell
         run: |
-          Expand-Archive -LiteralPath 'map-releases/0.79.7-test/Hannover-0.79.7-Torsteuerung-SDK-Test-Fix2.zip' -DestinationPath 'build-controller'
+          Expand-Archive -LiteralPath 'map-releases/0.79.7-test/Hannover-0.79.7-Torsteuerung-SDK-Test-Fix3.zip' -DestinationPath 'build-controller'
           $env:EMERGENCY_HANNOVER_PYTHON = 'C:\nonexistent\python.exe'
           & 'build-controller/Python-Start.ps1' -CheckOnly
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -44,3 +44,23 @@ jobs:
           export HANNOVER_0796="$(cygpath -aw ../../map-releases/0.79.6-test/Hannover-0.79.6-Spurfuehrung-Test.zip)"
           export HANNOVER_0797="$(cygpath -aw ../../map-releases/0.79.7-test/Hannover-0.79.7-FRW5-Hallen-Tore-Test.zip)"
           go test -v -run '^TestHalls0797$' -count=1
+
+  native-gate-logic:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract controller package
+        shell: powershell
+        run: Expand-Archive -LiteralPath 'map-releases/0.79.7-test/Hannover-0.79.7-Torsteuerung-SDK-Test-Fix3.zip' -DestinationPath 'build-controller'
+      - name: Compile and run gate logic with MSVC and Windows headers
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          cd build-controller
+          cl /nologo /EHsc /W4 GateLogic_test.cpp /Fe:gate-test.exe
+          if errorlevel 1 exit /b 1
+          gate-test.exe
+          if errorlevel 1 exit /b 1

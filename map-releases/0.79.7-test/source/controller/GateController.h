@@ -69,7 +69,7 @@ struct HannoverGateController {
      auto* t=v->getEntity().getComponent<qsf::TransformComponent>();if(!t)continue;
      const auto& p=t->getPosition();
      if(std::abs(p.x+1209.f)>110.f||std::abs(p.z+504.f)>110.f)continue;
-     for(unsigned i=0;i<COUNT;++i)if(gate_logic::near(GATES[i],p.x,p.y,p.z))occupied[i]=true;
+     for(unsigned i=0;i<COUNT;++i)if(gate_logic::vehicleInGateZone(GATES[i],p.x,p.y,p.z))occupied[i]=true;
     }
    }
    for(unsigned i=0;i<COUNT;++i){
