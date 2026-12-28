@@ -36,11 +36,11 @@ jobs:
                   print('Discord HTTP', response.status)
           banner = pathlib.Path('assets/tageschangelog.webp')
           if banner.is_file():
-              send({'content':'**EMERGENCY Hannover – Tageschangelog**'}, banner)
+              send({'embeds':[{'color':0x57F287,'image':{'url':'attachment://tageschangelog.webp'}}]}, banner)
           body = os.environ['CHANGELOG']
           while body:
-              cut = len(body) if len(body) <= 1900 else body.rfind('\n',0,1900)
-              if cut <= 0: cut = 1900
-              send({'content':body[:cut]})
+              cut = len(body) if len(body) <= 3900 else body.rfind('\n',0,3900)
+              if cut <= 0: cut = 3900
+              send({'embeds':[{'color':0x57F287,'description':body[:cut]}]})
               body = body[cut:].lstrip('\n')
           PY
