@@ -1,0 +1,70 @@
+{
+  "origin": [
+    -1209.0,
+    0.0,
+    -504.0
+  ],
+  "map_axis": [
+    0.4149979275130758,
+    0.0,
+    0.9098223563750518
+  ],
+  "main": [
+    47.5,
+    15.2,
+    12.0
+  ],
+  "main_gates": 8,
+  "gate": [
+    3.9,
+    4.0
+  ],
+  "bay_raster": 5.05,
+  "main_rear_gates": 8,
+  "window_count_per_floor_per_side": 10,
+  "rear": [
+    55,
+    14.5,
+    5.5
+  ],
+  "rear_gate_count_assumed": 10,
+  "workshop": [
+    16.5,
+    13.2,
+    5.8
+  ],
+  "workshop_office": [
+    13.4,
+    13.2,
+    7.1
+  ],
+  "former_house": [
+    19.9,
+    15,
+    6.6
+  ],
+  "court_width_approx": 42.65,
+  "triangles": 25478,
+  "bounds": [
+    [
+      -29.675466537475586,
+      0.0,
+      -61.75735092163086
+    ],
+    [
+      69.35536193847656,
+      12.180000305175781,
+      30.028846740722656
+    ]
+  ],
+  "groups": {
+    "Hauptwache": 11908,
+    "Hintere Fahrzeughalle": 4932,
+    "Werkstatt-Trakt": 1908,
+    "Werkstatt-Buero": 2424,
+    "Ehemaliges Wohnhaus": 2760,
+    "Innenhof": 24,
+    "Parkflaechen": 46,
+    "Gruenstreifen": 1476
+  }
+}

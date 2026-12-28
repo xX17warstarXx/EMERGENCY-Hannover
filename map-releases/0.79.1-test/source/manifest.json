@@ -1,0 +1,28 @@
+[
+  {
+    "path": "content/mesh/default/h56_building.mesh",
+    "old": "c5c3fd4994a2252cb7abd4490c446ad7d900fcb5ba28fd146e824427eab0f684",
+    "new": "4b8dd0a281b3635355dbb90e3e8ad9f80020b504e718c35d18618987eeb28086",
+    "delta": true
+  },
+  {
+    "path": "content/texture/_derived/_material_0_crgb_aa_2138711201_1_18446744073709551615_1_18446744073709551615_1.dds",
+    "old": "4ef11dd067d9b832d69ca3a522c699c38d820b23ea81d58d205201baa4b35f17",
+    "new": "c36be0b7da286eb44d55498ca840193381676dd457b206008de7309809fad74d"
+  },
+  {
+    "path": "content/texture/hannover/hannover_minimap.dds",
+    "old": "absent",
+    "new": "c5e5649492c504955a2d8b4547a3fda62d4ce9c2c8a6290bcee2036439fc3219"
+  },
+  {
+    "path": "content/map/default/hannover.bin",
+    "old": "aaaf000d210a0666adcb91b4d4e6a6e635ec9b287aa34fae2630dba3481ce54f",
+    "new": "4a7464753c674de4c674f360b8c6fe0385de970d7a1f6b0416dd23da4482da7c"
+  },
+  {
+    "path": "content/asset_package.bin",
+    "old": "e54bd7cf74c75a5e3272ccc880361dba7e1719d4bbcb8969b92fa2d95fa8aa88",
+    "new": "16638bcb70bcd2b92484b1b689e169242e6fdc7e8547a67d39a36ffc9d51af1e"
+  }
+]
