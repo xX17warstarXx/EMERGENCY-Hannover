@@ -22,6 +22,18 @@
 #include <string>
 #include <cmath>
 #include "GateData.h"
+// The SDK enables BOOST_ENABLE_ASSERT_HANDLER; provide the two handlers in
+// this single translation unit rather than linking a missing Boost binary.
+#include <stdexcept>
+namespace boost {
+ void assertion_failed(char const* expression,char const*,char const*,long) {
+  throw std::logic_error(expression ? expression : "Boost assertion");
+ }
+ void assertion_failed_msg(char const* expression,char const* message,char const*,char const*,long) {
+  throw std::logic_error(message ? message : (expression ? expression : "Boost assertion"));
+ }
+}
+
 namespace {
 struct HannoverGateController {
  qsf::MessageProxy startMsg, endMsg;

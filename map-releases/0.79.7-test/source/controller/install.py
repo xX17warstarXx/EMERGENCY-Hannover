@@ -14,6 +14,13 @@ def check(ok,msg):
  if not ok:raise RuntimeError(msg)
 def edit(p,old,new):
  s=p.read_text(encoding='utf-8-sig');check(s.count(old)==1,'SDK template unchanged expected: '+old);p.write_text(s.replace(old,new),encoding='utf-8-sig')
+def configure_linker(proj):
+ xml=proj.read_text(encoding='utf-8-sig')
+ for marker,addition in (('<PreprocessorDefinitions>','BOOST_ALL_NO_LIB;BOOST_ERROR_CODE_HEADER_ONLY;'),
+                         ('<AdditionalDependencies>','qsf_logic.lib;')):
+  check(xml.count(marker)==2,'SDK-Projekt weicht ab: '+marker)
+  xml=xml.replace(marker,marker+addition)
+ proj.write_text(xml,encoding='utf-8-sig')
 def atomic(p,data):
  with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as t:
   name=Path(t.name);t.write(data)
@@ -32,6 +39,17 @@ def build():
   match=re.search(re.escape(sig)+r'\s*\{[^{}]*\}',s);check(match is not None,'SDK template differs: '+sig);s=s.replace(match[0],sig+'\n\t{\n\t\t'+body+'\n\t}')
  p.write_text(s,encoding='utf-8-sig');edit(p,'namespace user','#include "GateController.h"\nnamespace user')
  proj=g/'game_plugin.vcxproj';edit(proj,'<Import Project="postbuildevent.props" />','')
+ # Apply the same Boost settings as the previous Hannover bridge build.
+ # These must be set for PCH compilation as well, not only Plugin.cpp.
+ configure_linker(proj)
+ check((SDK/'plugin_api/lib/x64r/qsf_logic.lib').is_file(),
+       'SDK-Bibliothek fehlt: '+str(SDK/'plugin_api/lib/x64r/qsf_logic.lib'))
+ boost=SDK/'plugin_api/external/boost/include/boost/system'
+ for name in ('error_code.hpp','detail/error_code.ipp'):
+  header=boost/name
+  check(header.is_file() and b'BOOST_ERROR_CODE_HEADER_ONLY' in header.read_bytes(),
+        'Passender Boost.System-Header fehlt: '+str(header))
+ print('Boost-Autolink deaktiviert; Boost.System Header-only; qsf_logic.lib eingebunden.',flush=True)
  # No modifications to the original SDK folder. PCH and linking use the installed retail template.
  for f in ('GateLogic.h','GateData.h','GateController.h'):shutil.copyfile(R/f,g/f)
  api=(SDK/'plugin_api').as_posix()+'/';log=R/'0.79.7-Torsteuerung-Build.log'

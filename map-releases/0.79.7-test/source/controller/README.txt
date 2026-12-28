@@ -9,7 +9,8 @@ EMERGENCY Hannover 0.79.7 – Torsteuerung (SDK-Test)
    Python wird vor dem Build automatisch gesucht und geprueft. Veraltete
    Launcher-Eintraege werden uebersprungen. Optional: EMERGENCY_HANNOVER_PYTHON
    auf den vollstaendigen Pfad einer funktionierenden python.exe setzen.
-   Die vorhandene hannover_bridge.dll bleibt unangetastet.
+   Boost-Autolink wird deaktiviert, Boost.System als Header-only konfiguriert.
+   Das bestehende SDK und hannover_bridge.dll bleiben unangetastet.
 4. Bei erfolgreichem Build startet das Spiel mit separatem hannover_gates Plugin.
    Die Tore reagieren einzeln auf Fahrzeuge im Nahbereich. STRG+F8 oeffnet/haelt
    alle Tore offen, STRG+F9 kehrt zur Automatik zurueck.

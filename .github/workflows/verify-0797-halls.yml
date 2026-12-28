@@ -20,10 +20,13 @@ jobs:
       - name: Check corrected controller Python discovery
         shell: powershell
         run: |
-          Expand-Archive -LiteralPath 'map-releases/0.79.7-test/Hannover-0.79.7-Torsteuerung-SDK-Test-Fix3.zip' -DestinationPath 'build-controller'
+          Expand-Archive -LiteralPath 'map-releases/0.79.7-test/Hannover-0.79.7-Torsteuerung-SDK-Test-Fix4.zip' -DestinationPath 'build-controller'
           $env:EMERGENCY_HANNOVER_PYTHON = 'C:\nonexistent\python.exe'
           & 'build-controller/Python-Start.ps1' -CheckOnly
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify linker project configuration
+        shell: powershell
+        run: python build-controller/Linker_test.py
       - name: Test installation and rollback with real launcher
         shell: bash
         env:
@@ -51,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract controller package
         shell: powershell
-        run: Expand-Archive -LiteralPath 'map-releases/0.79.7-test/Hannover-0.79.7-Torsteuerung-SDK-Test-Fix3.zip' -DestinationPath 'build-controller'
+        run: Expand-Archive -LiteralPath 'map-releases/0.79.7-test/Hannover-0.79.7-Torsteuerung-SDK-Test-Fix4.zip' -DestinationPath 'build-controller'
       - name: Compile and run gate logic with MSVC and Windows headers
         shell: cmd
         run: |
