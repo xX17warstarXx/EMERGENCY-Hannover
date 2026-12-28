@@ -1,7 +1,13 @@
-EMERGENCY HANNOVER – 0.80.0 FRW 5 / Alarmierung – SDK-TEST
+EMERGENCY HANNOVER – 0.80.0 FRW 5 / Alarmierung – SDK-TEST FIX1
 ======================================================
 Voraussetzung: 0.79.10 Hofmarkierungen, funktionsfaehige 0.79.8 Torsteuerung,
 Windows, bisheriges EM5 SDK, MSBuild und Python 3.8+. Kein Launcher-Release.
+
+FIX1 (Compiler)
+- Windows-TRANSPARENT-Makro vor ALLEN SDK-Includes deaktiviert.
+- Ursprungszustand am Ende des Plugin-Headers wiederhergestellt.
+- Keine Aenderung an Fahrzeugen, UI, Karte oder Spawnlogik.
+- Kein Rollback noetig, wenn der vorige Build vor der DLL-Installation scheiterte.
 
 INSTALLATION
 1. ZIP vollstaendig entpacken; EM20 und Editor schliessen.

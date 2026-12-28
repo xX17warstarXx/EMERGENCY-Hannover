@@ -28,3 +28,13 @@ install=importlib.util.module_from_spec(spec);spec.loader.exec_module(install)
 assert install.PLUGIN=='hannover_dispatch'
 assert install.EXPECTED_REGISTRY=='cc7c74034c68436484b6b0cc3e9bb7240cee26e6c70321679d0d124c77ceb2b5'
 print('PASS: 22 unique points within 0.79.9 walkable apron rectangles; 22 decors (alpha); roster; SDK calls; installer guard.')
+
+push=c.index('#pragma push_macro("TRANSPARENT")')
+undef=c.index('#undef TRANSPARENT')
+pop=c.index('#pragma pop_macro("TRANSPARENT")')
+assert c.count('#pragma push_macro("TRANSPARENT")')==1
+assert c.count('#pragma pop_macro("TRANSPARENT")')==1
+assert c.index('#include <windows.h>') < push < undef < c.index('#include <em5/')
+assert all(undef < c.index(line) < pop for line in c.splitlines() if line.startswith(('#include <em5/','#include <qsf/','#include <Rocket/')))
+assert pop > c.index('void stopDispatch()')
+print('PASS: TRANSPARENT macro shield covers all SDK includes and controller; caller macro restored.')

@@ -31,7 +31,7 @@ def closed():
  check(not re.search(r'"(?:emergency5|editor|em5_editor|worldeditor)\.exe"',raw,re.I),'Spiel und Editor zuerst schliessen.')
 def build():
  check(MS.is_file(),'MSBuild nicht gefunden: '+str(MS));check((SDK/'sample_plugins/plugin_template').is_dir(),'SDK Vorlage nicht gefunden: '+str(SDK))
- folder=Path(tempfile.mkdtemp(prefix='H080-Dispatch-',dir=SDK.parent))
+ folder=Path(tempfile.mkdtemp(prefix='H080-Fix1-Dispatch-',dir=SDK.parent))
  shutil.copytree(SDK/'sample_plugins/plugin_template',folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('tmp','bin','.vs','lib'))
  g=folder/'game_plugin';src=g/'game_plugin';edit(src/'Main.cpp','CreatePluginInstance_game_plugin','CreatePluginInstance_'+PLUGIN)
  p=src/'plugin/Plugin.cpp';s=p.read_text(encoding='utf-8-sig')
@@ -54,7 +54,7 @@ def build():
  print('Boost-Autolink deaktiviert; Boost.System Header-only; qsf_logic.lib eingebunden.',flush=True)
  # No modifications to the original SDK folder. PCH and linking use the installed retail template.
  for f in ('FleetData.h','DispatchController.h'):shutil.copyfile(R/f,g/f)
- api=(SDK/'plugin_api').as_posix()+'/';log=R/'0.80.0-Alarmierung-Build.log'
+ api=(SDK/'plugin_api').as_posix()+'/';log=R/'0.80.0-Fix1-Alarmierung-Build.log'
  print('Buildordner:',folder,'\nProtokoll:',log,flush=True)
  subprocess.run([str(MS),str(proj),'/t:Rebuild','/p:Configuration=Retail','/p:Platform=x64','/p:PlatformToolset=v140','/p:WindowsTargetPlatformVersion=10.0.19041.0','/p:QsfDir='+api,'/p:EM5SdkDir='+api,'/p:TargetName='+PLUGIN,'/m','/v:minimal','/fl',f'/flp:logfile={log};verbosity=normal;encoding=UTF-8'],cwd=proj.parent,check=True)
  dll=folder/'bin/x64r'/f'{PLUGIN}.dll';check(dll.is_file() and b'CreatePluginInstance_hannover_dispatch' in dll.read_bytes(),'Plugin-Export fehlt.')
@@ -85,7 +85,7 @@ def main():
   atomic(STATE,json.dumps({'project':str(PROJECT),'dllhash':sha(dll),'backup':str(backup)}).encode())
  except BaseException:
   atomic(project,before);dll.unlink(missing_ok=True);STATE.unlink(missing_ok=True);raise
- print('Alarmierung 0.80.0 SDK-Test installiert. Neues Spiel starten. Rollback jederzeit bei beendetem Spiel.')
+ print('Alarmierung 0.80.0 SDK-Test Fix1 installiert. Neues Spiel starten. Rollback jederzeit bei beendetem Spiel.')
 if __name__=='__main__':
  try:main()
  except Exception as e:sys.exit('FEHLER: '+str(e))

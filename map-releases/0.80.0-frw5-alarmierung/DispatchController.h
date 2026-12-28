@@ -3,6 +3,10 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+// WinGDI defines TRANSPARENT as an integer. QSF exposes Color4::TRANSPARENT.
+// Shield ALL SDK headers, including the transitive Game/Player headers.
+#pragma push_macro("TRANSPARENT")
+#undef TRANSPARENT
 #include <em5/plugin/Jobs.h>
 #include <em5/plugin/Messages.h>
 #include <em5/game/Game.h>
@@ -27,8 +31,6 @@
 #include <qsf/message/MessageConfiguration.h>
 #include <boost/bind.hpp>
 #include <glm/gtc/quaternion.hpp>
-#pragma push_macro("TRANSPARENT")
-#undef TRANSPARENT
 #pragma warning(push)
 #pragma warning(disable: 4244 4267 4251 4275 4800 4996)
 #include <em5/gui/EmergencyGui.h>
@@ -42,7 +44,6 @@
 #include <Rocket/Core/Event.h>
 #include <Rocket/Core/EventListener.h>
 #pragma warning(pop)
-#pragma pop_macro("TRANSPARENT")
 #include <string>
 #include <vector>
 #include <set>
@@ -278,3 +279,5 @@ HannoverDispatch* dispatch=nullptr;
 bool startDispatch(){if(dispatch)return true;dispatch=new HannoverDispatch();dispatch->init();return true;}
 void stopDispatch(){delete dispatch;dispatch=nullptr;}
 }
+// Keep the Win32 macro available to the rest of Plugin.cpp.
+#pragma pop_macro("TRANSPARENT")
