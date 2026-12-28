@@ -1,7 +1,7 @@
 {
   "version": "0.79.0",
-  "url": "https://raw.githubusercontent.com/xX17warstarXx/EMERGENCY-Hannover/main/map-releases/Hannover-0.79.0-FRW5.zip",
-  "sha256": "0c5845b1de71e51768ea9e5e2c04254496fe2cbd946a96846038e8266615a341",
-  "size": 432014,
+  "url": "https://github.com/xX17warstarXx/EMERGENCY-Hannover/releases/download/map-v0.79.0-full/Hannover-0.79.0-FRW5-Vollinstallation.zip",
+  "sha256": "aae489d7a076c4c519b43b8698c96a57a5d041cf15375a70a2d1d12abda2d31f",
+  "size": 53338103,
   "channel": "test"
 }
