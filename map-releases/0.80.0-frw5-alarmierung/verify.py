@@ -1,0 +1,30 @@
+from pathlib import Path
+import json, math, sys, importlib.util
+from PIL import Image
+R=Path(__file__).parent
+u=json.loads((R/'fleet.json').read_text())
+assert len(u)==22 and len(set(x['id'] for x in u))==22
+assert len([x for x in u if x['department']==0])==18
+assert len([x for x in u if x['department']==1])==4
+assert len(set(tuple(x['position']) for x in u))==22
+for i,x in enumerate(u):
+ a,b=x['local']
+ assert ((-23.9<=a<=23.9 and -19.5<=b<=-7.75) or (-24.4<=a<=24.5 and 7.8<=b<=50.2))
+ assert x['position'][1]==.257
+ assert all(math.dist(x['position'],y['position'])>4.7 for y in u[i+1:])
+ with Image.open(R/'Skins'/f'{x["id"]}.png') as im:
+  assert im.size==(2048,1024)
+  assert im.convert('RGBA').getpixel((0,0))[3]==0
+  assert im.convert('RGBA').getpixel((40,40))[3]>0
+header=(R/'FleetData.h').read_text()
+assert all(x['call'] in header for x in u)
+c=(R/'DispatchController.h').read_text()
+for symbol in ('orderUnit','getStartPersonnelList','isUnitAvailableInHQ','findUnitSpawnPoint','createEntity','UnitSpawnPointComponent','getVehicleSelectionWindow','getVehicleOrderWindow','getVehicleOrderBar','getAllPlayers','isUnitFromLocalPlayer','getUnitsInUse','freeBay'):
+ assert symbol in c,symbol
+assert 'clickFireDepartment()' not in c
+assert '2109877558ULL' in c
+spec=importlib.util.spec_from_file_location('install',R/'install.py')
+install=importlib.util.module_from_spec(spec);spec.loader.exec_module(install)
+assert install.PLUGIN=='hannover_dispatch'
+assert install.EXPECTED_REGISTRY=='cc7c74034c68436484b6b0cc3e9bb7240cee26e6c70321679d0d124c77ceb2b5'
+print('PASS: 22 unique points within 0.79.9 walkable apron rectangles; 22 decors (alpha); roster; SDK calls; installer guard.')

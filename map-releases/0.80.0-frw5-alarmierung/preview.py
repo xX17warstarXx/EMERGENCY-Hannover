@@ -1,0 +1,24 @@
+from pathlib import Path
+import json
+R=Path(__file__).parent
+data=json.loads((R/'fleet.json').read_text())
+html='''<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hannover Alarmierung – Vorschau</title><style>
+*{box-sizing:border-box}body{margin:0;background:#17191c;color:#eeeae2;font:15px Arial,sans-serif;padding:32px}.panel{max-width:780px;background:#202328;border-top:5px solid #ca3138;margin:auto;padding:17px;box-shadow:0 12px 50px #0006}h1{font-size:23px;margin:9px 0 15px;font-weight:600}h2{font-size:14px;color:#c5c1bb;font-weight:400;margin:12px 0}button{background:#414347;color:#eeeae2;border:0;padding:9px 12px;font:inherit;cursor:pointer;margin:2px;box-shadow:none}button:hover{background:#626267}button.active{background:#9c3037;color:#fff4e6}.row{display:grid;grid-template-columns:38px minmax(145px,1.3fr) minmax(100px,.8fr) minmax(90px,1fr) minmax(75px,.8fr);gap:10px;align-items:center;width:100%;padding:8px;margin:3px 0;border-left:3px solid #57595c;background:#2d3035;text-align:left}.row.selected{background:#483237;border-left-color:#f1b3a5}.status{background:#56575a;text-align:center;padding:5px}.desc{color:#c3bfb7;font-size:13px}.note{font-size:13px;color:#b9b8b2;margin:13px 0}.bottom{border-top:1px solid #555;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#f3c1b6}details{max-width:780px;margin:16px auto;color:#a8a6a2}img{width:100%;margin-top:10px}@media(max-width:650px){body{padding:10px}.row{grid-template-columns:32px 1fr 90px}.row .desc{display:none}}
+</style><section class="panel"><button id="toggle" class="active">ALARM ZUKLAPPEN</button><div id="body"><h1>LEITSTELLE HANNOVER / WACHE 05</h1><div id="tabs"></div><div id="mode"></div><div id="filters"></div><h2 id="summary"></h2><div id="rows"></div><div id="page"></div><p class="note">2 HQ bereit · C Auftrag · 1 Fahrzeug erkannt · 6 nicht verfügbar. Vorschau ohne Engine-Verbindung.</p><div class="bottom"><button id="clear">Auswahl leeren</button><button class="active" id="alarm">ALARMIEREN (0)</button></div><p id="message" class="note">Layoutvorschau – keine echte Alarmierung.</p></div></section><details><summary>Beispiel Dekorbogen 05/48-01 (noch keine UV-Textur)</summary><img src="Skins/05-48-01.png" alt="Originales Hannover-Dekor"></details><script>
+const fleet=DATA;let tab=0,filter='',page=0,keyword=false;const selected=new Set();
+const el=id=>document.getElementById(id);
+function btn(label,fn,active=false){let b=document.createElement('button');b.textContent=label;b.classList.toggle('active',active);b.onclick=fn;return b;}
+function fill(id,buttons){el(id).replaceChildren(...buttons)}
+function render(){
+fill('tabs',['Feuerwehr','Rettungsdienst','Polizei','Sonstige'].map((s,i)=>btn(s,()=>{tab=i;filter='';page=0;render()},tab===i)));
+fill('mode',[btn('Wache 05',()=>{keyword=false;render()},!keyword),btn('Stichworte',()=>{keyword=true;render()},keyword),...(keyword?[btn('Löschzug 5',()=>{selected.clear();fleet.filter(u=>['05-11-01','05-48-01','05-48-02','05-30-01'].includes(u.id)).forEach(u=>selected.add(u.id));tab=0;filter='';page=0;render()}),btn('RTW',()=>{selected.clear();selected.add('05-83-01');tab=1;filter='';page=0;render()})]:[])]);
+let all=fleet.filter(u=>u.department===tab);let types=[...new Set(all.map(u=>u.type))].sort();
+fill('filters',[btn('Alle',()=>{filter='';page=0;render()},!filter),...types.map(t=>btn(t,()=>{filter=t;page=0;render()},t===filter))]);
+let list=all.filter(u=>!filter||u.type===filter);el('summary').textContent=tab>1?'Keine Einsatzmittel eingerichtet.':'FRW 5 Roderbruch | '+list.length+' Fahrzeuge | Einzelwahl';
+let items=list.slice(page*7,page*7+7).map(u=>{let b=btn('',()=>{selected.has(u.id)?selected.delete(u.id):selected.add(u.id);render()});b.className='row'+(selected.has(u.id)?' selected':'');for(const [v,c] of [['–','status'],[u.call,''],[u.type,''],[u.place,'desc'],['SDK-Test','desc']]){let span=document.createElement('span');span.textContent=v;span.className=c;b.append(span)}return b});fill('rows',items);
+fill('page',[...(page?[btn('Zurück',()=>{page--;render()})]:[]),...((page+1)*7<list.length?[btn('Weiter',()=>{page++;render()})]:[])]);
+el('alarm').textContent='ALARMIEREN ('+selected.size+')'}
+el('clear').onclick=()=>{selected.clear();render()};el('alarm').onclick=()=>el('message').textContent='Vorschau: '+selected.size+' ausgewählt. Im Spiel prüft die Engine Modell, HQ und Spawnpunkt.';
+el('toggle').onclick=()=>{const b=el('body');b.hidden=!b.hidden;el('toggle').textContent=b.hidden?'ALARM / HANNOVER ÖFFNEN':'ALARM ZUKLAPPEN'};render();
+</script></html>'''
+(R/'Alarmierungs-Vorschau.html').write_text(html.replace('DATA',json.dumps(data,ensure_ascii=False)),encoding='utf-8')
