@@ -1,0 +1,73 @@
+name: Build and verify 0.79.0 full map repair
+on:
+  push:
+    branches: [main]
+    paths:
+      - map-releases/repair-079/**
+      - .github/workflows/repair-map-079.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: map-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild full archive using verified public baseline
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          gh release download Stable --pattern EMERGENCY-Hannover-0.71-RC.zip --dir build
+          python map-releases/repair-079/build.py --stable build/EMERGENCY-Hannover-0.71-RC.zip --output build/Hannover-0.79.0-FRW5-Vollinstallation.zip
+          python -m zipfile -e launcher-releases/Hannover-Launcher-0.40.2-Quellcode.zip build/launcher
+          cp map-releases/repair-079/public_repair_test.go build/launcher/
+          cd build/launcher
+          export GO111MODULE=off
+          export HANNOVER_STABLE="$(cygpath -aw ../EMERGENCY-Hannover-0.71-RC.zip)"
+          export HANNOVER_FULL="$(cygpath -aw ../Hannover-0.79.0-FRW5-Vollinstallation.zip)"
+          go test -v -run '^TestPublicRepair$' .
+      - name: Publish new repair asset and update launcher feed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive=build/Hannover-0.79.0-FRW5-Vollinstallation.zip
+          tag=map-v0.79.0-full
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" "$archive" --target "$GITHUB_SHA" --title "EMERGENCY Hannover 0.79.0 – Vollinstallation (Update-Fix)" --notes-file map-releases/repair-079/NOTES.md --prerelease --latest=false
+          fi
+          mkdir -p build/verify
+          gh release download "$tag" --pattern Hannover-0.79.0-FRW5-Vollinstallation.zip --dir build/verify
+          cmp "$archive" build/verify/Hannover-0.79.0-FRW5-Vollinstallation.zip
+          # Refuse to overwrite a newer or otherwise changed update channel.
+          gh api repos/"$GITHUB_REPOSITORY"/contents/manifest.json > build/current-manifest.json
+          python - <<'PY'
+          import base64, hashlib, json, pathlib
+          p=pathlib.Path("build/Hannover-0.79.0-FRW5-Vollinstallation.zip")
+          current=json.loads(pathlib.Path("build/current-manifest.json").read_text())
+          old=json.loads(base64.b64decode(current["content"]))
+          new={"version":"0.79.0","url":"https://github.com/xX17warstarXx/EMERGENCY-Hannover/releases/download/map-v0.79.0-full/"+p.name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"size":p.stat().st_size,"channel":"test"}
+          if old==new:
+              pathlib.Path("build/unchanged").touch()
+          else:
+              assert old["version"]=="0.79.0" and old["sha256"]=="0c5845b1de71e51768ea9e5e2c04254496fe2cbd946a96846038e8266615a341", "Feed changed; refusing overwrite"
+              body={"message":"Fix map 0.79.0 online feed: verified full installation","sha":current["sha"],"content":base64.b64encode((json.dumps(new,indent=2)+"\n").encode()).decode(),"branch":"main"}
+              pathlib.Path("build/feed-update.json").write_text(json.dumps(body))
+          PY
+          if [ ! -f build/unchanged ]; then
+            gh api --method PUT repos/"$GITHUB_REPOSITORY"/contents/manifest.json --input build/feed-update.json
+          fi

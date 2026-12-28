@@ -25,6 +25,11 @@ jobs:
           version="$(jq -er .version manifest.json)"
           [[ "$version" =~ ^0\.[0-9]+\.[0-9]+$ ]]
           test "$(jq -er .channel manifest.json)" = "test"
+          url="$(jq -er .url manifest.json)"
+          if [[ "$url" == "https://github.com/xX17warstarXx/EMERGENCY-Hannover/releases/download/map-v0.79.0-full/Hannover-0.79.0-FRW5-Vollinstallation.zip" ]]; then
+            echo "Full repair is managed by repair-map-079.yml; old delta release remains unchanged."
+            exit 0
+          fi
           archive="map-releases/Hannover-$version-FRW5.zip"
           expected="$(jq -er .sha256 manifest.json)"
           [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
