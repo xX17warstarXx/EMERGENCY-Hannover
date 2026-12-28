@@ -1,0 +1,46 @@
+name: Discord Tageschangelog
+on:
+  workflow_dispatch:
+    inputs:
+      changelog:
+        description: 'Fertiger Tageschangelog (Markdown)'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send changelog
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+          CHANGELOG: ${{ inputs.changelog }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, pathlib, uuid
+          url = os.environ['WEBHOOK']
+          if not url.startswith('https://discord.com/api/webhooks/'):
+              raise SystemExit('Missing or invalid Discord webhook secret')
+          def send(payload, image=None):
+              payload['allowed_mentions'] = {'parse': []}
+              if image:
+                  boundary = uuid.uuid4().hex
+                  data = (f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\nContent-Type: application/json\r\n\r\n'.encode() + json.dumps(payload).encode() + f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="files[0]"; filename="tageschangelog.webp"\r\nContent-Type: image/webp\r\n\r\n'.encode() + image.read_bytes() + f'\r\n--{boundary}--\r\n'.encode())
+                  content_type = 'multipart/form-data; boundary=' + boundary
+              else:
+                  data = json.dumps(payload).encode()
+                  content_type = 'application/json'
+              with urllib.request.urlopen(urllib.request.Request(url, data=data, headers={'Content-Type':content_type,'User-Agent':'EmergencyHannover/1.0'}, method='POST'), timeout=30) as response:
+                  print('Discord HTTP', response.status)
+          banner = pathlib.Path('assets/tageschangelog.webp')
+          if banner.is_file():
+              send({'content':'**EMERGENCY Hannover – Tageschangelog**'}, banner)
+          body = os.environ['CHANGELOG']
+          while body:
+              cut = len(body) if len(body) <= 1900 else body.rfind('\n',0,1900)
+              if cut <= 0: cut = 1900
+              send({'content':body[:cut]})
+              body = body[cut:].lstrip('\n')
+          PY
