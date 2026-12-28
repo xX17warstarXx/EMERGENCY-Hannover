@@ -24,7 +24,7 @@ jobs:
           for path in paths:
               if not path.endswith('.md'): continue
               text = pathlib.Path(path).read_text().strip()
-              banner = pathlib.Path('assets/Gemini_Generated_Image_1da222a5e1101524.jpeg') if path.endswith('jahreswechsel-2026-2027.md') else pathlib.Path('assets') / (pathlib.Path(path).stem + '.jpg')
+              banner = pathlib.Path('assets/Gemini_Generated_Image_1da222a5e1101524.jpeg') if pathlib.Path(path).stem.startswith('jahreswechsel-2026-2027') else pathlib.Path('assets') / (pathlib.Path(path).stem + '.jpg')
               if banner.is_file():
                   ping = text.startswith('@everyone')
                   if ping: text = text[len('@everyone'):].lstrip()
