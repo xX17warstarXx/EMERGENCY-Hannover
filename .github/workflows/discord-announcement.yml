@@ -1,0 +1,44 @@
+name: Discord announcement
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'announcements/*.md'
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send new announcements
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, json, pathlib, requests, time
+          paths = subprocess.check_output(['git','diff','--diff-filter=A','--name-only',os.environ['BEFORE'],'HEAD','--','announcements/'],text=True).splitlines()
+          for path in paths:
+              if not path.endswith('.md'): continue
+              text = pathlib.Path(path).read_text().strip()
+              chunks = []
+              while len(text)>1900:
+                  cut=text.rfind('\n',0,1900)
+                  if cut<=0: cut=1900
+                  chunks.append(text[:cut])
+                  text=text[cut:].lstrip('\n')
+              if text: chunks.append(text)
+              for i,chunk in enumerate(chunks):
+                  payload={'content':chunk,'allowed_mentions':{'parse':['everyone'] if i==0 else []}}
+                  if i==0 and path.endswith('jahreswechsel-2026-2027.md'):
+                      with open('assets/Gemini_Generated_Image_1da222a5e1101524.jpeg','rb') as f:
+                          r=requests.post(os.environ['DISCORD_WEBHOOK'],params={'wait':'true'},data={'payload_json':json.dumps(payload)},files={'files[0]':('jahreswechsel.jpeg',f,'image/jpeg')},timeout=30)
+                  else:
+                      r=requests.post(os.environ['DISCORD_WEBHOOK'],params={'wait':'true'},json=payload,timeout=30)
+                  r.raise_for_status()
+                  print('Discord message ID:',r.json()['id'])
+                  time.sleep(1)
+          PY
