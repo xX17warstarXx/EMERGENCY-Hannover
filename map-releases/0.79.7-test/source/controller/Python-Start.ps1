@@ -11,6 +11,9 @@ function Add-Candidate([string]$Path) {
     }
 }
 Add-Candidate $env:EMERGENCY_HANNOVER_PYTHON
+foreach ($root in @($env:pythonLocation, $env:Python_ROOT_DIR, $env:Python3_ROOT_DIR)) {
+    if ($root) { Add-Candidate (Join-Path $root "python.exe") }
+}
 # Ask the launcher for registered paths only; never run its default version.
 foreach ($launcher in @(Get-Command py.exe -CommandType Application -All -ErrorAction SilentlyContinue)) {
     try {
@@ -43,14 +46,16 @@ foreach ($root in $roots) {
 $selected = $null
 foreach ($candidate in $candidates) {
     try {
-        $probe = & $candidate -I -c 'import sys; print("HANNOVER_PYTHON_OK" if sys.version_info >= (3, 8) and sys.version_info.major == 3 else "UNSUPPORTED")' 2>$null
-        if ($LASTEXITCODE -eq 0 -and $probe -contains 'HANNOVER_PYTHON_OK') {
+        & $candidate -I -c 'import sys; sys.exit(0 if sys.version_info.major == 3 and sys.version_info.minor >= 8 else 1)' 2>$null
+        if ($LASTEXITCODE -eq 0) {
             $selected = $candidate
             break
         }
     } catch {}
 }
 if (-not $selected) {
+    Write-Host ("Gepruefte Python-Pfade: " + $candidates.Count)
+    foreach ($candidate in $candidates) { Write-Host "  $candidate" }
     Write-Host 'FEHLER: Keine funktionierende Python-3-Version (mindestens 3.8) gefunden.' -ForegroundColor Red
     Write-Host 'Python installieren/reparieren, oder EMERGENCY_HANNOVER_PYTHON auf eine gueltige python.exe setzen.'
     exit 1
