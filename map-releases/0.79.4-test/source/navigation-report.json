@@ -1,0 +1,23 @@
+{
+  "0": {
+    "nodes": 19296,
+    "directed_lanes": 37593,
+    "compressed_bytes": 1053672
+  },
+  "1": {
+    "nodes": 37,
+    "directed_lanes": 70,
+    "compressed_bytes": 1397
+  },
+  "FRW5_front_gates_reachable_both_ways": 8,
+  "FRW5_rear_gates_reachable_both_ways": 8,
+  "reachable_from_FRW5": 10011,
+  "can_reach_FRW5": 9943,
+  "skipped_edges": {
+    "layer_or_degenerate": 151,
+    "restricted": 350,
+    "geometry": 2,
+    "grade_separation": 147
+  },
+  "note": "Offline format and graph tests only. Native EM20 navigation, collision/AI movement, performance and map1 transitions require ingame tests. Map1 is local FRW5 only, not a citywide free-area navmesh."
+}

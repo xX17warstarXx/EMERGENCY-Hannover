@@ -1,0 +1,18 @@
+[
+  {
+    "path": "content/texture/_derived/_material_0_crgb_aa_2109877566_1_18446744073709551615_1_18446744073709551615_1.dds",
+    "old": "c11d4a15de19481d4bce1c0389c8b1cbefc739cb6a89431af70501558b598ebf",
+    "new": "500265a036ba93abb78487635c323daed01d360c691dc862172b9d5a42ddff2d",
+    "delta": true
+  },
+  {
+    "path": "content/map/default/hannover.bin",
+    "old": "4a7464753c674de4c674f360b8c6fe0385de970d7a1f6b0416dd23da4482da7c",
+    "new": "a406a04873e178092bbe5fe0ab90c0ce9c7de64dc7836ba0c4b4ae0581a11f8d"
+  },
+  {
+    "path": "content/asset_package.bin",
+    "old": "0bc0b3e664d1c456c24b53e940cda02f7727439f87640e92cf0ddf2c32cf4476",
+    "new": "df898cb82d584efe2d63a8effd029e77ef9c20b67de3d3fb2ed1e7b28ff4c331"
+  }
+]
