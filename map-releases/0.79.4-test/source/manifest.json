@@ -14,5 +14,15 @@
     "path": "content/asset_package.bin",
     "old": "0bc0b3e664d1c456c24b53e940cda02f7727439f87640e92cf0ddf2c32cf4476",
     "new": "df898cb82d584efe2d63a8effd029e77ef9c20b67de3d3fb2ed1e7b28ff4c331"
+  },
+  {
+    "path": "content/ai_traffic_lane_world/hannover/hannover0.bin",
+    "old": "cc0cebf6c3c3a5a7c751743d7763d44c3760084aa666565d6b283b2efd52db59",
+    "new": "ea19d90c555a3ff007536c4ea4494639a1a0f1aa1b5825f6780c32f505597415"
+  },
+  {
+    "path": "content/ai_traffic_lane_world/hannover/hannover1.bin",
+    "old": "8ef37b79bf64295e60e499b95b31002319f387382587fab79a368bbb09543fd0",
+    "new": "0e20705e3700ced031700bbbdb4109bb264cf8308ad50e3ac7b8aca04c7456d6"
   }
 ]
