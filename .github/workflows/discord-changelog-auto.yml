@@ -26,7 +26,7 @@ jobs:
               raise SystemExit('Missing or invalid webhook')
           files = subprocess.check_output(['git','diff','--name-only','--diff-filter=A',os.environ['BEFORE'],os.environ['AFTER'],'--','daily-changelogs/'],text=True).splitlines()
           def send(content, banner=None):
-              payload = json.dumps({'content':content,'allowed_mentions':{'parse':[]}}).encode()
+              payload = json.dumps({'embeds':[{'color':0x57F287, **({'image':{'url':'attachment://tageschangelog.webp'}} if banner else {'description':content})}],'allowed_mentions':{'parse':[]}}).encode()
               if banner:
                   b = uuid.uuid4().hex
                   data = (f'--{b}\r\nContent-Disposition: form-data; name="payload_json"\r\nContent-Type: application/json\r\n\r\n'.encode()+payload+f'\r\n--{b}\r\nContent-Disposition: form-data; name="files[0]"; filename="tageschangelog.webp"\r\nContent-Type: image/webp\r\n\r\n'.encode()+banner.read_bytes()+f'\r\n--{b}--\r\n'.encode())
@@ -39,11 +39,11 @@ jobs:
               p = pathlib.Path(f)
               if p.suffix != '.md': continue
               banner = pathlib.Path('assets/tageschangelog.webp')
-              if banner.is_file(): send('**EMERGENCY Hannover – Tageschangelog**',banner)
+              if banner.is_file(): send('',banner)
               body = p.read_text(encoding='utf-8')
               while body:
-                  cut = len(body) if len(body)<=1900 else body.rfind('\n',0,1900)
-                  if cut<=0: cut=1900
+                  cut = len(body) if len(body)<=3900 else body.rfind('\n',0,3900)
+                  if cut<=0: cut=3900
                   send(body[:cut])
                   body=body[cut:].lstrip('\n')
           PY
