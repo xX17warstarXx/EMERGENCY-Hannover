@@ -1,0 +1,1602 @@
+{
+  "4397980": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "4397981": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "4397982": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "4651228": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "living_street"
+  },
+  "4804912": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "5018811": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary"
+  },
+  "13200067": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Leiblstra\u00dfe",
+    "highway": "residential"
+  },
+  "13200075": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Pinkenburger Stra\u00dfe",
+    "highway": "residential"
+  },
+  "13200081": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Weidetorstra\u00dfe",
+    "highway": "residential"
+  },
+  "13200085": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "13200106": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "tertiary"
+  },
+  "13200110": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schierholzstra\u00dfe",
+    "highway": "residential"
+  },
+  "13200114": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Guerickestra\u00dfe",
+    "highway": "residential"
+  },
+  "13518902": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Rehmer Feld",
+    "highway": "residential"
+  },
+  "13518907": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kolbeweg",
+    "highway": "residential"
+  },
+  "13793788": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Antoniusweg",
+    "highway": "residential"
+  },
+  "13868338": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kubinhof",
+    "highway": "residential"
+  },
+  "13872238": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Silberstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "13993987": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Neue-Land-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "14770942": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "14966194": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Antoniusweg",
+    "highway": "residential"
+  },
+  "14967605": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Koppelweg",
+    "highway": "residential"
+  },
+  "14967607": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Koppelweg",
+    "highway": "residential"
+  },
+  "14967608": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Koppelweg",
+    "highway": "residential"
+  },
+  "14967609": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Koppelweg",
+    "highway": "residential"
+  },
+  "14967975": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "residential"
+  },
+  "14967980": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Sch\u00e4ferweg",
+    "highway": "residential"
+  },
+  "14969843": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kapellenbrink",
+    "highway": "residential"
+  },
+  "14970318": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Lenbachplatz",
+    "highway": "residential"
+  },
+  "14974291": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "15118184": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kapellenbrink",
+    "highway": "residential"
+  },
+  "23005226": {
+    "width": 15.9,
+    "lanes": 5,
+    "oneway": false,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "23065876": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karla-Schmidt-Stra\u00dfe",
+    "highway": "living_street"
+  },
+  "23065877": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Hanebuthwinkel",
+    "highway": "residential"
+  },
+  "23065878": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "residential"
+  },
+  "23065886": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Tischbeinstra\u00dfe",
+    "highway": "residential"
+  },
+  "23065887": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Leistikowweg",
+    "highway": "residential"
+  },
+  "23176600": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kleestra\u00dfe",
+    "highway": "residential"
+  },
+  "23639136": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Stadtfelddamm",
+    "highway": "residential"
+  },
+  "23752315": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Neue-Land-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "23752316": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Neue-Land-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "23752317": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Max-von-Laue-Ring",
+    "highway": "residential"
+  },
+  "23752431": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schipworden",
+    "highway": "residential"
+  },
+  "23752432": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schiffhornfeld",
+    "highway": "residential"
+  },
+  "23970952": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "23998725": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Feodor-Lynen-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "23998726": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Habichtshorststra\u00dfe",
+    "highway": "residential"
+  },
+  "24000814": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Domagkweg",
+    "highway": "residential"
+  },
+  "24538854": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary_link"
+  },
+  "24686159": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Nikolai-Fuchs-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "24750041": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "residential"
+  },
+  "25014954": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "25040422": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "26245032": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Weidetorkreisel",
+    "highway": "secondary"
+  },
+  "26401460": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Lenbachstra\u00dfe",
+    "highway": "residential"
+  },
+  "26402098": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Henriettenweg",
+    "highway": "living_street"
+  },
+  "26402099": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "living_street"
+  },
+  "29320723": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 1,
+    "name": "Rudolf-Pichlmayr-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "29847070": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Weidetorkreisel",
+    "highway": "secondary"
+  },
+  "31340151": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Hans-Krebs-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "31340152": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Hans-Krebs-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "32214634": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": false,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "32688448": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kleestra\u00dfe",
+    "highway": "residential"
+  },
+  "37063056": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Peter-K\u00f6ster-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "37104595": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 1,
+    "name": "Neue-Land-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "37104601": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "37104602": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "tertiary"
+  },
+  "37191492": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Weidetorkreisel",
+    "highway": "secondary"
+  },
+  "42747638": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "56079039": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Domagkweg",
+    "highway": "residential"
+  },
+  "57362761": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": false,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary"
+  },
+  "64665398": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karla-Schmidt-Stra\u00dfe",
+    "highway": "living_street"
+  },
+  "72326933": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karla-Schmidt-Stra\u00dfe",
+    "highway": "living_street"
+  },
+  "72326937": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karla-Schmidt-Stra\u00dfe",
+    "highway": "living_street"
+  },
+  "72326944": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karla-Schmidt-Stra\u00dfe",
+    "highway": "living_street"
+  },
+  "72326946": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karla-Schmidt-Stra\u00dfe",
+    "highway": "living_street"
+  },
+  "114439572": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Curiehof",
+    "highway": "living_street"
+  },
+  "114439599": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Curiehof",
+    "highway": "living_street"
+  },
+  "143864903": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Leistikowweg",
+    "highway": "residential"
+  },
+  "143864914": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Tischbeinstra\u00dfe",
+    "highway": "residential"
+  },
+  "157045854": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Stadtfelddamm",
+    "highway": "residential"
+  },
+  "167698881": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Weidetorkreisel",
+    "highway": "secondary"
+  },
+  "189986113": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Weidewinkel",
+    "highway": "residential"
+  },
+  "191621475": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schiffhornfeld",
+    "highway": "residential"
+  },
+  "191621476": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schiffhornfeld",
+    "highway": "residential"
+  },
+  "191651100": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "191651103": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "194248535": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "194248536": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "235024966": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "235024967": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "249499073": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "249499074": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "258506342": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Maria-Caspar-Filser-Stra\u00dfe",
+    "highway": "living_street"
+  },
+  "277233601": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "286260086": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "living_street"
+  },
+  "315072865": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "315073483": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 1,
+    "name": "",
+    "highway": "residential"
+  },
+  "315073486": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Rudolf-Pichlmayr-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "315073734": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "315073735": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "315073736": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "315073737": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 1,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "residential"
+  },
+  "328760741": {
+    "width": 15.9,
+    "lanes": 5,
+    "oneway": false,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "328761895": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary"
+  },
+  "336051748": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schiffhornfeld",
+    "highway": "residential"
+  },
+  "336051751": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Zieglerhof",
+    "highway": "residential"
+  },
+  "353007971": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Rodewinkel",
+    "highway": "residential"
+  },
+  "422961794": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Messeschnellweg",
+    "highway": "trunk"
+  },
+  "422961796": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Messeschnellweg",
+    "highway": "trunk"
+  },
+  "422961797": {
+    "width": 3.5,
+    "lanes": 1,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "473565349": {
+    "width": 19.0,
+    "lanes": 6,
+    "oneway": false,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "473565640": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": false,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "473755719": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "tertiary"
+  },
+  "473758809": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "501971809": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Nobelring",
+    "highway": "residential"
+  },
+  "501971813": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 1,
+    "name": "Feodor-Lynen-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "501971815": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "662565994": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "672382805": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "707648580": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": false,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "717463703": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "717467772": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "tertiary"
+  },
+  "772657021": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Stadtfelddamm",
+    "highway": "residential"
+  },
+  "774859383": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 1,
+    "name": "Rudolf-Pichlmayr-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "774859400": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 1,
+    "name": "Feodor-Lynen-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "774859405": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "774859406": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "774859407": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "774860913": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 1,
+    "name": "Nobelring",
+    "highway": "residential"
+  },
+  "832603590": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Weidewinkel",
+    "highway": "residential"
+  },
+  "833226966": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kapellenbrink",
+    "highway": "residential"
+  },
+  "871841388": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kapellenbrink",
+    "highway": "residential"
+  },
+  "871841542": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kapellenbrink",
+    "highway": "residential"
+  },
+  "871845524": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary_link"
+  },
+  "888166755": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Pinkenburger Stra\u00dfe",
+    "highway": "residential"
+  },
+  "890095554": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Pinkenburger Stra\u00dfe",
+    "highway": "residential"
+  },
+  "891527869": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Guerickestra\u00dfe",
+    "highway": "residential"
+  },
+  "920123680": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "922689379": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "1012231071": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1012231072": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1053153317": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "1069310367": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "1091116922": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "",
+    "highway": "residential"
+  },
+  "1091241110": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Warburghof",
+    "highway": "residential"
+  },
+  "1091244921": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Domagkweg",
+    "highway": "residential"
+  },
+  "1091244922": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Domagkweg",
+    "highway": "residential"
+  },
+  "1166096415": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1199277895": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "1202953111": {
+    "width": 3.5,
+    "lanes": 1,
+    "oneway": true,
+    "class": 0,
+    "name": "",
+    "highway": "trunk_link"
+  },
+  "1210525369": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Rodewinkel",
+    "highway": "residential"
+  },
+  "1226006628": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary"
+  },
+  "1381508217": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 1,
+    "name": "Nobelring",
+    "highway": "residential"
+  },
+  "1381508218": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "residential"
+  },
+  "1384664238": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": false,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Kirchweg",
+    "highway": "tertiary"
+  },
+  "1412781243": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": false,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1412781249": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Kirchweg",
+    "highway": "tertiary"
+  },
+  "1525675962": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "residential"
+  },
+  "1525881698": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Neue-Land-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "1526195380": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Rudolf-Pichlmayr-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "1527628455": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1527628458": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1527628459": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1527628461": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1527628463": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1527628464": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1527628468": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1527628469": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": false,
+    "class": 0,
+    "name": "Geh\u00e4gestra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1540106420": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1540106421": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1540106422": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1540106458": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schipworden",
+    "highway": "residential"
+  },
+  "1540106459": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schiffhornfeld",
+    "highway": "residential"
+  },
+  "1540106467": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Neue-Land-Stra\u00dfe",
+    "highway": "residential"
+  },
+  "1540106621": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 0,
+    "name": "Roderbruchstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1540106622": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schipworden",
+    "highway": "residential"
+  },
+  "1540106623": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schipworden",
+    "highway": "residential"
+  },
+  "1540106644": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "1540106645": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "1540106664": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Rodewinkel",
+    "highway": "residential"
+  },
+  "1540106674": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "1540106678": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Weidewinkel",
+    "highway": "residential"
+  },
+  "1540106679": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "1540106680": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "1540106681": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "1540106682": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Drachenfeld",
+    "highway": "residential"
+  },
+  "1541085228": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Domagkweg",
+    "highway": "residential"
+  },
+  "1541085298": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Nu\u00dfriede",
+    "highway": "residential"
+  },
+  "1543185328": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": false,
+    "class": 0,
+    "name": "Klingerstra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1543185329": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": true,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary"
+  },
+  "1543185330": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": false,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary"
+  },
+  "1543185331": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1543185332": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Hermann-Bahlsen-Allee",
+    "highway": "tertiary"
+  },
+  "1543185333": {
+    "width": 12.8,
+    "lanes": 4,
+    "oneway": false,
+    "class": 0,
+    "name": "Gro\u00df-Buchholzer Stra\u00dfe",
+    "highway": "tertiary"
+  },
+  "1566413649": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "1566413652": {
+    "width": 9.7,
+    "lanes": 3,
+    "oneway": true,
+    "class": 0,
+    "name": "Karl-Wiechert-Allee",
+    "highway": "secondary"
+  },
+  "1568923835": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Schierholzstra\u00dfe",
+    "highway": "residential"
+  },
+  "1568923836": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Weidetorstra\u00dfe",
+    "highway": "residential"
+  },
+  "1574242116": {
+    "width": 6.6,
+    "lanes": 2,
+    "oneway": false,
+    "class": 1,
+    "name": "Kapellenbrink",
+    "highway": "residential"
+  }
+}

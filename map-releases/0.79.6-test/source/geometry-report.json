@@ -1,0 +1,10 @@
+{
+  "updated_osm_ways": 200,
+  "tiles": 333,
+  "old_triangles": 542995,
+  "unmodified_triangles": 448168,
+  "new_triangles": 81718,
+  "new_mesh_sha": "c6781f40d478e315a7cd645706d71ed1e24d65076e05e7a6458ee90b34b466fc",
+  "delta_bytes": 4051149,
+  "width_region": "FRW5/Weidetorkreisel, approximately 850m; whole selected way segments"
+}
