@@ -1,0 +1,302 @@
+{
+  "version": "0.79.5",
+  "civil_entry_count": 8,
+  "civil_exit_count": 8,
+  "unit_entry_count": 1,
+  "unit_exit_count": 1,
+  "max_civil_vehicles": 48,
+  "max_persons": 0,
+  "public_scc_nodes": 6189,
+  "all_civil_entry_exit_routes_verified": 64,
+  "points": [
+    {
+      "kind": "civil_in",
+      "region": "West",
+      "lane": 8533,
+      "a": 4455,
+      "b": 4429,
+      "position": [
+        -2469.8156362097307,
+        0.25999999046325684,
+        -1236.5268155276055
+      ],
+      "yaw": -2.386133504519327,
+      "entity_name": "Hannover_civil_in_West_01",
+      "entity_id": "2458804295471019649",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_in",
+      "region": "West",
+      "lane": 8587,
+      "a": 4486,
+      "b": 4390,
+      "position": [
+        -2467.0134758283034,
+        0.25999999046325684,
+        -1042.5143852128379
+      ],
+      "yaw": -1.1930450310623761,
+      "entity_name": "Hannover_civil_in_West_02",
+      "entity_id": "14418137037310488861",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_in",
+      "region": "West",
+      "lane": 8531,
+      "a": 4454,
+      "b": 4415,
+      "position": [
+        -2463.715474712668,
+        0.25999999046325684,
+        60.22256398109084
+      ],
+      "yaw": -0.853769973601956,
+      "entity_name": "Hannover_civil_in_West_03",
+      "entity_id": "8946595963100644446",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_in",
+      "region": "West",
+      "lane": 8513,
+      "a": 4445,
+      "b": 4395,
+      "position": [
+        -2458.0472264112864,
+        0.25999999046325684,
+        -1831.9423922788178
+      ],
+      "yaw": -1.6588153501649896,
+      "entity_name": "Hannover_civil_in_West_04",
+      "entity_id": "9750031477864967015",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_out",
+      "region": "West",
+      "lane": 8413,
+      "a": 4392,
+      "b": 4461,
+      "position": [
+        -2459.710992817509,
+        0.25999999046325684,
+        -1336.3875723100332
+      ],
+      "yaw": 1.5876457135662236,
+      "entity_name": "Hannover_civil_out_West_05",
+      "entity_id": "15222079172876516260",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "civil_out",
+      "region": "West",
+      "lane": 8548,
+      "a": 4462,
+      "b": 4486,
+      "position": [
+        -2484.891102259599,
+        0.25999999046325684,
+        -1014.6412063932138
+      ],
+      "yaw": 0.36367431736596495,
+      "entity_name": "Hannover_civil_out_West_06",
+      "entity_id": "499916651024595567",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "civil_out",
+      "region": "West",
+      "lane": 8512,
+      "a": 4444,
+      "b": 4507,
+      "position": [
+        -2485.1076135087437,
+        0.25999999046325684,
+        -1661.8347125060773
+      ],
+      "yaw": 1.489258735702132,
+      "entity_name": "Hannover_civil_out_West_07",
+      "entity_id": "1328365732018786194",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "civil_out",
+      "region": "West",
+      "lane": 8532,
+      "a": 4454,
+      "b": 4519,
+      "position": [
+        -2487.5285133831944,
+        0.25999999046325684,
+        76.06753694908755
+      ],
+      "yaw": 2.192596796278235,
+      "entity_name": "Hannover_civil_out_West_08",
+      "entity_id": "443579745760774153",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "civil_in",
+      "region": "Sued",
+      "lane": 8790,
+      "a": 4594,
+      "b": 4690,
+      "position": [
+        -275.56767076910415,
+        0.25999999046325684,
+        2481.986148470262
+      ],
+      "yaw": 0.6372426455677374,
+      "entity_name": "Hannover_civil_in_Sued_09",
+      "entity_id": "14519317117445214385",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_in",
+      "region": "Sued",
+      "lane": 24596,
+      "a": 12656,
+      "b": 12263,
+      "position": [
+        160.19383646118771,
+        0.25999999046325684,
+        2486.1071935485934
+      ],
+      "yaw": 0.2515246908573658,
+      "entity_name": "Hannover_civil_in_Sued_10",
+      "entity_id": "17556272425031788818",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_out",
+      "region": "Sued",
+      "lane": 9227,
+      "a": 4808,
+      "b": 4722,
+      "position": [
+        -303.23078254925076,
+        0.25999999046325684,
+        2451.0583753578335
+      ],
+      "yaw": -2.4369200707401606,
+      "entity_name": "Hannover_civil_out_Sued_11",
+      "entity_id": "798944037274293885",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "civil_out",
+      "region": "Sued",
+      "lane": 19901,
+      "a": 10301,
+      "b": 12263,
+      "position": [
+        138.35590601170694,
+        0.25999999046325684,
+        2430.6316177948934
+      ],
+      "yaw": -2.7738702380655424,
+      "entity_name": "Hannover_civil_out_Sued_12",
+      "entity_id": "6687426375720652618",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "civil_in",
+      "region": "FRW5-Umfeld",
+      "lane": 2351,
+      "a": 1201,
+      "b": 1157,
+      "position": [
+        -1293.5221557617188,
+        0.25999999046325684,
+        -624.7026977539062
+      ],
+      "yaw": -2.6993047299043447,
+      "entity_name": "Hannover_civil_in_FRW5-Umfeld_13",
+      "entity_id": "15409113828901761905",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_in",
+      "region": "FRW5-Umfeld",
+      "lane": 974,
+      "a": 494,
+      "b": 759,
+      "position": [
+        -1144.4900512695312,
+        0.25999999046325684,
+        -361.07591247558594
+      ],
+      "yaw": 1.5428385383541432,
+      "entity_name": "Hannover_civil_in_FRW5-Umfeld_14",
+      "entity_id": "14202231380541311433",
+      "prefab_id": 4260892944
+    },
+    {
+      "kind": "civil_out",
+      "region": "FRW5-Umfeld",
+      "lane": 2697,
+      "a": 1377,
+      "b": 1442,
+      "position": [
+        -1363.30126953125,
+        0.25999999046325684,
+        -715.0885925292969
+      ],
+      "yaw": 2.2199948578904833,
+      "entity_name": "Hannover_civil_out_FRW5-Umfeld_15",
+      "entity_id": "16037713110143190581",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "civil_out",
+      "region": "FRW5-Umfeld",
+      "lane": 1664,
+      "a": 844,
+      "b": 846,
+      "position": [
+        -1198.0179447773357,
+        0.25999999046325684,
+        -283.12578782739234
+      ],
+      "yaw": -0.07824604433427872,
+      "entity_name": "Hannover_civil_out_FRW5-Umfeld_16",
+      "entity_id": "423400604216689545",
+      "prefab_id": 4260892945
+    },
+    {
+      "kind": "unit_in",
+      "region": "FRW5",
+      "lane": 37554,
+      "a": 19274,
+      "b": 19265,
+      "position": [
+        -1219.9421691894531,
+        0.22499999403953552,
+        -501.7842025756836
+      ],
+      "yaw": 1.9987385349344942,
+      "entity_name": "Hannover_unit_in_FRW5_17",
+      "entity_id": "7375012242709192735",
+      "prefab_id": 3940952417
+    },
+    {
+      "kind": "unit_out",
+      "region": "FRW5",
+      "lane": 37542,
+      "a": 19267,
+      "b": 19276,
+      "position": [
+        -1215.7507629394531,
+        0.22499999403953552,
+        -492.5949935913086
+      ],
+      "yaw": -1.1428541186552992,
+      "entity_name": "Hannover_unit_out_FRW5_18",
+      "entity_id": "4119567459981288046",
+      "prefab_id": 3940952420
+    }
+  ],
+  "limits": "Offline only. Map-edge connections west/south and local test points; north/east not connected to FRW5 SCC. Native runtime, spawning, route selection and player alarm remain to be tested."
+}
