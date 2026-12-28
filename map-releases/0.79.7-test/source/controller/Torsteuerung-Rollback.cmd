@@ -1,5 +1,6 @@
 @echo off
 cd /d "%~dp0"
-where py >nul 2>nul
-if errorlevel 1 (python install.py --rollback) else (py -3 install.py --rollback)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Python-Start.ps1" -Rollback
+set "RC=%ERRORLEVEL%"
 pause
+exit /b %RC%
