@@ -6,41 +6,46 @@ on:
         description: 'Fertiger Tageschangelog (Markdown)'
         required: true
         type: string
+      article_id:
+        description: 'Bereits auf der Website veröffentlichte Artikel-ID (Standard: heutiges Datum)'
+        required: false
+        type: string
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: manual-daily-changelog
+  cancel-in-progress: false
 jobs:
   send:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Send changelog
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Save article and send website link
         env:
           WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
           CHANGELOG: ${{ inputs.changelog }}
+          ARTICLE_ID: ${{ inputs.article_id }}
         run: |
-          python3 - <<'PY'
-          import os, json, urllib.request, pathlib, uuid
-          url = os.environ['WEBHOOK']
-          if not url.startswith('https://discord.com/api/webhooks/'):
-              raise SystemExit('Missing or invalid Discord webhook secret')
-          def send(payload, image=None):
-              payload['allowed_mentions'] = {'parse': []}
-              if image:
-                  boundary = uuid.uuid4().hex
-                  data = (f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\nContent-Type: application/json\r\n\r\n'.encode() + json.dumps(payload).encode() + f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="files[0]"; filename="tageschangelog.webp"\r\nContent-Type: image/webp\r\n\r\n'.encode() + image.read_bytes() + f'\r\n--{boundary}--\r\n'.encode())
-                  content_type = 'multipart/form-data; boundary=' + boundary
-              else:
-                  data = json.dumps(payload).encode()
-                  content_type = 'application/json'
-              with urllib.request.urlopen(urllib.request.Request(url, data=data, headers={'Content-Type':content_type,'User-Agent':'EmergencyHannover/1.0'}, method='POST'), timeout=30) as response:
-                  print('Discord HTTP', response.status)
-          banner = pathlib.Path('assets/tageschangelog.webp')
-          if banner.is_file():
-              send({'embeds':[{'color':0x57F287,'image':{'url':'attachment://tageschangelog.webp'}}]}, banner)
-          body = os.environ['CHANGELOG']
-          while body:
-              cut = len(body) if len(body) <= 3900 else body.rfind('\n',0,3900)
-              if cut <= 0: cut = 3900
-              send({'embeds':[{'color':0x57F287,'description':body[:cut]}]})
-              body = body[cut:].lstrip('\n')
-          PY
+          set -euo pipefail
+          day=$(TZ=Europe/Berlin date +%F)
+          article="${ARTICLE_ID:-$day}"
+          [[ "$article" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-[a-z0-9]+(-[a-z0-9]+)*)?$ ]]
+          path="daily-changelogs/$article.md"
+          if test -f "$path"; then
+            echo 'Artikel bereits vorhanden; kein erneuter Versand. Prüfe den ursprünglichen Workflow-Lauf.'
+            exit 0
+          fi
+          test -n "${CHANGELOG//[[:space:]]/}"
+          mkdir -p daily-changelogs
+          printf '%s\n' "$CHANGELOG" > "$path"
+          python3 scripts/discord-changelog-link.py --check "$path"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$path"
+          git commit -m "Publish manual changelog $day"
+          git push origin HEAD:main
+          # Pushes using GITHUB_TOKEN do not trigger the automatic push workflow.
+          python3 scripts/discord-changelog-link.py "$(git rev-parse HEAD)" "$path"
