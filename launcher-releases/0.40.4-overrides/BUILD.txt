@@ -1,0 +1,10 @@
+HANNOVER LAUNCHER 0.40.4 – source build
+Go 1.23+, Windows amd64. No external Go dependencies.
+  set GO111MODULE=off
+  set GOOS=windows
+  set GOARCH=amd64
+  go build -trimpath -ldflags "-H=windowsgui" -o "EMERGENCY Hannover Launcher.exe" .
+  python package_release.py --version 0.40.4
+Test: GO111MODULE=off go test . (native host)
+skyline.jpg is embedded into EXE; Hannover-Skyline.jpg is the release copy.
+Windows GUI, Steam launch and mod activation require an actual Windows test.
