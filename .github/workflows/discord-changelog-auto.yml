@@ -13,37 +13,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Send new daily changelog
+      - name: Send website link for new daily changelogs
         env:
           WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |
           python3 - <<'PY'
-          import os, json, urllib.request, pathlib, subprocess, uuid
-          url = os.environ['WEBHOOK']
-          if not url.startswith('https://discord.com/api/webhooks/'):
-              raise SystemExit('Missing or invalid webhook')
-          files = subprocess.check_output(['git','diff','--name-only','--diff-filter=A',os.environ['BEFORE'],os.environ['AFTER'],'--','daily-changelogs/'],text=True).splitlines()
-          def send(content, banner=None):
-              payload = json.dumps({'embeds':[{'color':0x57F287, **({'image':{'url':'attachment://tageschangelog.webp'}} if banner else {'description':content})}],'allowed_mentions':{'parse':[]}}).encode()
-              if banner:
-                  b = uuid.uuid4().hex
-                  data = (f'--{b}\r\nContent-Disposition: form-data; name="payload_json"\r\nContent-Type: application/json\r\n\r\n'.encode()+payload+f'\r\n--{b}\r\nContent-Disposition: form-data; name="files[0]"; filename="tageschangelog.webp"\r\nContent-Type: image/webp\r\n\r\n'.encode()+banner.read_bytes()+f'\r\n--{b}--\r\n'.encode())
-                  ct = 'multipart/form-data; boundary='+b
-              else:
-                  data, ct = payload, 'application/json'
-              with urllib.request.urlopen(urllib.request.Request(url,data=data,headers={'Content-Type':ct,'User-Agent':'EmergencyHannover/1.0'},method='POST'),timeout=30) as r:
-                  print('Discord HTTP',r.status)
-          for f in files:
-              p = pathlib.Path(f)
-              if p.suffix != '.md': continue
-              banner = pathlib.Path('assets/tageschangelog.webp')
-              if banner.is_file(): send('',banner)
-              body = p.read_text(encoding='utf-8')
-              while body:
-                  cut = len(body) if len(body)<=3900 else body.rfind('\n',0,3900)
-                  if cut<=0: cut=3900
-                  send(body[:cut])
-                  body=body[cut:].lstrip('\n')
+          import os, subprocess, sys
+          files = subprocess.check_output(['git','diff','--name-only','--diff-filter=A','-z',os.environ['BEFORE'],os.environ['AFTER'],'--','daily-changelogs/'],text=True).split('\0')
+          paths = [f for f in files if f.endswith('.md')]
+          if paths:
+              subprocess.run([sys.executable,'scripts/discord-changelog-link.py',os.environ['AFTER'],*paths],check=True)
+          else:
+              print('Keine neu hinzugefügten Changelogs; kein Discord-Versand.')
           PY
