@@ -1,0 +1,63 @@
+LAUNCHER 0.40.4 - FREISPIEL-TEST
+(/) EM20-Kampagnenprojekt beim Direktstart voruebergehend weglassen.
+(+) Sichere Wiederherstellung alter 0.40.3-Backups.
+(+) Tests fuer Projektliste und mehrdeutige Sicherungen.
+(/) Aussage zum Freispiel und Kartenstart bleibt bis zur Ingame-Abnahme offen.
+
+LAUNCHER 0.40.3 - TEST MENUE-DIREKTSTART
+(/) Startmenue mit bestaetigter SkipStartMenu-Einstellung ueberspringen.
+(+) Bytegenaue Sicherung und Wiederherstellung der lokalen Startkonfiguration.
+(/) Keine unbestaetigte Erfolgsmeldung zur Karte.
+
+LAUNCHER 0.40.2 – KARTENPATCH FRW5
+(+) Kompakte, SHA256-geprüfte Delta-Patches mit neuen Materialdateien und Rollback.
+(/) Online-Testkarten werden angeboten, nicht automatisch installiert.
+(/) Kartenstand 0.79.0 erkannt.
+
+LAUNCHER 0.40.1 – GITHUB UPDATEKANAL
+(+) -> Automatische GitHub-Launcher-Updatepruefung beim Start.
+(+) -> Manuelle GitHub-Pruefung im Update-Center.
+(+) -> Getrenntes Launcher-Manifest, SHA256 und Groessenpruefung.
+(/) -> Lokale Self-Updates und Kartenupdates weiterhin unterstuetzt.
+
+EMERGENCY HANNOVER LAUNCHER 0.40.0 – DESIGN & DIREKTSTART
+(+) -> Eigenes Skyline-Motiv von Hannover im Launcher eingebettet.
+(+) -> Menuebild-Diagnose fuer das spaetere Ingame-GUI-Update.
+(+) -> Separater World-Builder-Button.
+(+) -> EXE-Sicherung bei manueller Installation.
+(/) -> Moderner Launcher mit horizontaler Navigation und eigener Gestaltung.
+(/) -> Startknopf startet die Engine direkt im Arbeitsordner bin/x64r.
+(/) -> Lokale Updates, Online-Updates, Sicherungen und Rollback bleiben erhalten.
+(-) -> Original-Launcher-Aufruf aus dem Haupt-Startknopf entfernt.
+Hinweis: Mod-Aktivierung und Ingame-Start noch unter Windows verifizieren.
+Das Ingame-Hauptmenue-Bild ist noch nicht installiert.
+
+HOTFIX 0.38.1: Vollbackups und Staging unter EMERGENCY 20/hannover-backups, ausserhalb data. Version 0.71 anhand Referenzdateien erkannt. Alte Backups manuell ausserhalb data belassen.
+
+EMERGENCY HANNOVER LAUNCHER 0.38 - VOLLARCHIV-INSTALLATION
+- Online und lokal: Vollarchive und bisherige Patches.
+- Vollbackup und Wiederherstellung; Erstinstallation bei erkanntem Spiel.
+- Windows-Laufzeittest ausstehend.
+
+EMERGENCY HANNOVER LAUNCHER 0.37 - STARTFIX & UPDATE-SUCHPFAD
+==============================================================
+(+) -> Benutzerdefinierten Update-ZIP-Suchordner ueber Windows-Ordnerdialog hinzugefuegt.
+(+) -> Separate Anzeige der ZIP-Suchordner in den Einstellungen.
+(/) -> Startknopf startet vorerst den offiziellen EMERGENCY-Launcher.
+(/) -> World-Editor-Projektvorauswahl unveraendert.
+(/) -> Download-Suche nach Karten- und Launcher-Updates bleibt aktiv.
+(-) -> Fehlenden QSF-Startparameter und den defekten Engine-Direktstart entfernt.
+
+EMERGENCY HANNOVER – LAUNCHER 0.36
+==================================
+(+) -> Originales Emergency-Hannover-Logo als mehrgroessiges Windows-Symbol (16–256 px).
+(+) -> Symbol als native RT_ICON-/RT_GROUP_ICON-Ressource in die EXE eingebettet.
+(+) -> Identisches Symbol in Taskleiste, Titelleiste und Alt-Tab.
+(+) -> Desktop- und Startmenueverknuepfung mit eigenem Hannover-Symbol.
+(/) -> Original-Logo im Launcher-Kopfbereich anstelle der EH-Platzhaltergrafik.
+(/) -> Self-Update von 0.35 auf 0.36 mit bestaetigungspflichtigem Hinweis.
+(/) -> Kartenupdates und World-Editor-Start unveraendert.
+
+HINWEIS: Der Windows-Praxistest ist noch offen. Angeheftete Taskleisten-Symbole
+koennen von Windows zwischengespeichert werden; ggf. alte Anheftung loesen,
+Launcher starten und erneut anheften.
