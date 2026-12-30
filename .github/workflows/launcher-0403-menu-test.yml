@@ -1,0 +1,33 @@
+name: Launcher 0.40.3 menu test build
+on:
+  push:
+    branches: ['test/launcher-0.40.3-menu']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GO111MODULE: 'off'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Extract and test
+        run: |
+          mkdir -p launcher-build
+          unzip -q launcher-releases/Hannover-Launcher-0.40.3-Quellcode.zip -d launcher-build
+          cd launcher-build
+          go test -v .
+      - name: Build Windows launcher and verify package
+        run: |
+          cd launcher-build
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui" -o "EMERGENCY Hannover Launcher.exe" .
+          python3 package_release.py --version 0.40.3 --output "$GITHUB_WORKSPACE/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hannover-Launcher-0.40.3-Windows-Test
+          path: out/Hannover-Launcher-0.40.3-Windows.zip
+          if-no-files-found: error
