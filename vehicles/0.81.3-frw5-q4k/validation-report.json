@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "embedded_4k_textures": {
+    "HLF5A_Normal_4K": [
+      4096,
+      4096
+    ],
+    "HLF5A_BaseColor_4K": [
+      4096,
+      4096
+    ],
+    "HLF5A_ORM_4K": [
+      4096,
+      4096
+    ]
+  },
+  "primitives_with_uv_and_tangents": 168,
+  "wheel_pivots": 4,
+  "tread_meshes": 4,
+  "standalone_4k_maps": 5
+}

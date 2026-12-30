@@ -1,0 +1,16 @@
+{
+  "resolution": [
+    4096,
+    4096
+  ],
+  "uv_coverage": 0.4885,
+  "material_count": 18,
+  "maps": [
+    "BaseColor",
+    "ORM (AO white placeholder, roughness, metallic)",
+    "Normal (+Y)",
+    "LightMask (not emissive by default)",
+    "RetroreflectMask (engine integration)"
+  ],
+  "source": "Procedural, unique UV layout; original geometry and markings; no reused photos or game assets"
+}
