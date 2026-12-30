@@ -1,0 +1,485 @@
+[
+  {
+    "id": "05-11-01",
+    "call": "FL Hannover 05/11-01",
+    "type": "ELW",
+    "detail": "C-Dienst",
+    "keys": [
+      "ELW"
+    ],
+    "department": 0,
+    "place": "Front 1",
+    "local": [
+      -17.675,
+      -13.6
+    ],
+    "position": [
+      -1228.7086724156025,
+      0.257,
+      -514.43713833537
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-48-01",
+    "call": "FL Hannover 05/48-01",
+    "type": "HLF 20",
+    "detail": "5A",
+    "keys": [
+      "HLF20",
+      "HLF",
+      "TLF"
+    ],
+    "department": 0,
+    "place": "Front 2",
+    "local": [
+      -12.625,
+      -13.6
+    ],
+    "position": [
+      -1226.6129328817274,
+      0.257,
+      -509.84253543554996
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-48-02",
+    "call": "FL Hannover 05/48-02",
+    "type": "HLF 20",
+    "detail": "5B",
+    "keys": [
+      "HLF20",
+      "HLF",
+      "TLF"
+    ],
+    "department": 0,
+    "place": "Front 3",
+    "local": [
+      -7.574999999999999,
+      -13.6
+    ],
+    "position": [
+      -1224.5171933478523,
+      0.257,
+      -505.24793253573
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-30-01",
+    "call": "FL Hannover 05/30-01",
+    "type": "DLK 23/12",
+    "detail": "Drehleiter",
+    "keys": [
+      "DLK"
+    ],
+    "department": 0,
+    "place": "Front 4",
+    "local": [
+      -2.525,
+      -13.6
+    ],
+    "position": [
+      -1222.4214538139775,
+      0.257,
+      -500.65332963591
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-27-01",
+    "call": "FL Hannover 05/27-01",
+    "type": "GTLF 10000",
+    "detail": "Gross-Tankloeschfahrzeug",
+    "keys": [
+      "GTLF10000",
+      "GTLF",
+      "TLF"
+    ],
+    "department": 0,
+    "place": "Front 5",
+    "local": [
+      2.525,
+      -13.6
+    ],
+    "position": [
+      -1220.3257142801024,
+      0.257,
+      -496.05872673609
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-38-01",
+    "call": "FL Hannover 05/38-01",
+    "type": "TMB 54",
+    "detail": "Teleskopmast",
+    "keys": [
+      "TMB54",
+      "TMB",
+      "TFMB"
+    ],
+    "department": 0,
+    "place": "Front 6",
+    "local": [
+      7.574999999999999,
+      -13.6
+    ],
+    "position": [
+      -1218.2299747462275,
+      0.257,
+      -491.46412383627
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-53-01",
+    "call": "FL Hannover 05/53-01",
+    "type": "FwK 60",
+    "detail": "Feuerwehrkran",
+    "keys": [
+      "FWK60",
+      "FWK",
+      "KF"
+    ],
+    "department": 0,
+    "place": "Front 7",
+    "local": [
+      12.625,
+      -13.6
+    ],
+    "position": [
+      -1216.1342352123525,
+      0.257,
+      -486.86952093645
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-67-01",
+    "call": "FL Hannover 05/67-01",
+    "type": "WLF-K",
+    "detail": "Wechsellader",
+    "keys": [
+      "WLF-K",
+      "WLF"
+    ],
+    "department": 0,
+    "place": "Front 8",
+    "local": [
+      17.675,
+      -13.6
+    ],
+    "position": [
+      -1214.0384956784774,
+      0.257,
+      -482.27491803663
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-10-01",
+    "call": "FL Hannover 05/10-01",
+    "type": "MZF",
+    "detail": "Mehrzweckfahrzeug",
+    "keys": [
+      "MZF"
+    ],
+    "department": 0,
+    "place": "Hof Nord 1",
+    "local": [
+      -17.675,
+      13.3
+    ],
+    "position": [
+      -1204.2344510284424,
+      0.257,
+      -525.60058258512
+    ],
+    "yaw": 1.9987368518643847
+  },
+  {
+    "id": "05-10-02",
+    "call": "FL Hannover 05/10-02",
+    "type": "KdoW",
+    "detail": "Hoehenrettung",
+    "keys": [
+      "KdoW",
+      "KDOW"
+    ],
+    "department": 0,
+    "place": "Hof Nord 2",
+    "local": [
+      -12.625,
+      13.3
+    ],
+    "position": [
+      -1202.1387114945674,
+      0.257,
+      -521.0059796853
+    ],
+    "yaw": 1.9987368518643847
+  },
+  {
+    "id": "05-10-03",
+    "call": "FL Hannover 05/10-03",
+    "type": "KdoW",
+    "detail": "Fuehrung",
+    "keys": [
+      "KdoW",
+      "KDOW"
+    ],
+    "department": 0,
+    "place": "Hof Nord 3",
+    "local": [
+      -7.574999999999999,
+      13.3
+    ],
+    "position": [
+      -1200.0429719606923,
+      0.257,
+      -516.41137678548
+    ],
+    "yaw": 1.9987368518643847
+  },
+  {
+    "id": "05-10-04",
+    "call": "FL Hannover 05/10-04",
+    "type": "KdoW",
+    "detail": "B-Dienst Ost",
+    "keys": [
+      "KdoW",
+      "KDOW"
+    ],
+    "department": 0,
+    "place": "Hof Nord 4",
+    "local": [
+      -2.525,
+      13.3
+    ],
+    "position": [
+      -1197.9472324268174,
+      0.257,
+      -511.81677388566
+    ],
+    "yaw": 1.9987368518643847
+  },
+  {
+    "id": "05-59-01",
+    "call": "FL Hannover 05/59-01",
+    "type": "GW-H",
+    "detail": "Hoehenrettung",
+    "keys": [
+      "GW-H",
+      "GW-Hoehenrettung"
+    ],
+    "department": 0,
+    "place": "Hof Nord 5",
+    "local": [
+      2.525,
+      13.3
+    ],
+    "position": [
+      -1195.8514928929424,
+      0.257,
+      -507.22217098584
+    ],
+    "yaw": 1.9987368518643847
+  },
+  {
+    "id": "05-59-02",
+    "call": "FL Hannover 05/59-02",
+    "type": "GW-KFZ",
+    "detail": "KFZ-Service",
+    "keys": [
+      "GW-KFZ"
+    ],
+    "department": 0,
+    "place": "Hof Nord 6",
+    "local": [
+      7.574999999999999,
+      13.3
+    ],
+    "position": [
+      -1193.7557533590675,
+      0.257,
+      -502.62756808602
+    ],
+    "yaw": 1.9987368518643847
+  },
+  {
+    "id": "06-11-01",
+    "call": "FL Hannover 06/11-01",
+    "type": "ELW",
+    "detail": "Hintergrund-Loeschzug",
+    "keys": [
+      "ELW"
+    ],
+    "department": 0,
+    "place": "Hof Sued 1",
+    "local": [
+      -22.625,
+      43.2
+    ],
+    "position": [
+      -1179.0850023132075,
+      0.257,
+      -542.51264128155
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "06-30-01",
+    "call": "FL Hannover 06/30-01",
+    "type": "DLK",
+    "detail": "Hintergrund-Loeschzug",
+    "keys": [
+      "DLK"
+    ],
+    "department": 0,
+    "place": "Hof Sued 2",
+    "local": [
+      -17.875,
+      43.2
+    ],
+    "position": [
+      -1177.1137621575824,
+      0.257,
+      -538.19098508865
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "06-48-01",
+    "call": "FL Hannover 06/48-01",
+    "type": "HLF 20",
+    "detail": "6A / Hintergrund",
+    "keys": [
+      "HLF20",
+      "HLF",
+      "TLF"
+    ],
+    "department": 0,
+    "place": "Hof Sued 3",
+    "local": [
+      -13.125,
+      43.2
+    ],
+    "position": [
+      -1175.1425220019576,
+      0.257,
+      -533.8693288957501
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "06-48-02",
+    "call": "FL Hannover 06/48-02",
+    "type": "HLF 20",
+    "detail": "6B / Hintergrund",
+    "keys": [
+      "HLF20",
+      "HLF",
+      "TLF"
+    ],
+    "department": 0,
+    "place": "Hof Sued 4",
+    "local": [
+      -8.375,
+      43.2
+    ],
+    "position": [
+      -1173.1712818463325,
+      0.257,
+      -529.54767270285
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-83-01",
+    "call": "FL Hannover 05/83-01",
+    "type": "RTW",
+    "detail": "Rettungsdienst",
+    "keys": [
+      "RTW"
+    ],
+    "department": 1,
+    "place": "Hof Sued 5",
+    "local": [
+      -3.625,
+      43.2
+    ],
+    "position": [
+      -1171.2000416907074,
+      0.257,
+      -525.22601650995
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-83-09",
+    "call": "FL Hannover 05/83-09",
+    "type": "RTW",
+    "detail": "Reserve",
+    "keys": [
+      "RTW"
+    ],
+    "department": 1,
+    "place": "Hof Sued 6",
+    "local": [
+      1.125,
+      43.2
+    ],
+    "position": [
+      -1169.2288015350825,
+      0.257,
+      -520.9043603170501
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-87-01",
+    "call": "FL Hannover 05/87-01",
+    "type": "ITW",
+    "detail": "Intensivtransport",
+    "keys": [
+      "ITW",
+      "RTW"
+    ],
+    "department": 1,
+    "place": "Hof Sued 7",
+    "local": [
+      5.875,
+      43.2
+    ],
+    "position": [
+      -1167.2575613794575,
+      0.257,
+      -516.58270412415
+    ],
+    "yaw": 5.1403295054541775
+  },
+  {
+    "id": "05-87-02",
+    "call": "FL Hannover 05/87-02",
+    "type": "ITW",
+    "detail": "Reserve",
+    "keys": [
+      "ITW",
+      "RTW"
+    ],
+    "department": 1,
+    "place": "Hof Sued 8",
+    "local": [
+      10.625,
+      43.2
+    ],
+    "position": [
+      -1165.2863212238324,
+      0.257,
+      -512.26104793125
+    ],
+    "yaw": 5.1403295054541775
+  }
+]
