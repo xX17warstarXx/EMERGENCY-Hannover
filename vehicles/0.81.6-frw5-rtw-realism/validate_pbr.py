@@ -20,7 +20,7 @@ assert len(sizes)==3
 p=[p for m in d['meshes'] for p in m['primitives']]
 assert all('TEXCOORD_0' in x['attributes'] and 'TANGENT' in x['attributes'] for x in p)
 assert all('normalTexture' in m and 'baseColorTexture' in m['pbrMetallicRoughness'] and 'metallicRoughnessTexture' in m['pbrMetallicRoughness'] for m in d['materials'])
-assert sum('PIVOT' in x.get('name','') and 'Feinprofil' not in x.get('name','') for x in d['nodes'])==4
+assert sum(x.get('name','').endswith('_PIVOT') and 'mesh' not in x for x in d['nodes'])==4
 assert sum('Feinprofil' in x.get('name','') for x in d['nodes'])==4
 for m in ('BaseColor','ORM','Normal','LightMask','RetroreflectMask'):
     with Image.open(R/'textures'/('RTW058301_'+m+'_4K.png')) as im:assert im.size==(4096,4096);im.verify()
