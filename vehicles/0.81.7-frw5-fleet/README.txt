@@ -58,3 +58,10 @@ Skript überschreibt es nicht. Optional Blender-Vorschau:
 
 Roadmap: Modellbau in Arbeit / zur Sichtprüfung, kein Stable-Release.
 Ingame-Nachweis steht aus.
+
+Sichtprüfung: Fahrzeugkatalog.html öffnen – alle Fahrzeuge mit
+Studioansichten, Kennungen, Nachweisstatus und den jeweiligen GLB-Dateien.
+Die Studioansichten dienen der Kontrolle der Geometrie und Grundfarben;
+die separat beigefügten PBR-Ansichten zeigen das eigentliche Material.
+Die Projektleitung hat den RTW 0.81.6 visuell akzeptiert; die übrigen
+Modelle wurden bislang nur technisch und stichprobenartig visuell geprüft.

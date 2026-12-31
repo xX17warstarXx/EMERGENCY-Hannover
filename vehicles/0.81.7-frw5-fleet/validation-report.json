@@ -1,0 +1,387 @@
+{
+  "version": "0.81.7",
+  "models": 25,
+  "vehicle_models": 23,
+  "containers": 2,
+  "unresolved": [
+    "05-10-02"
+  ],
+  "test_scope": "GLB structural checks only; no QSF/EM20 integration or in-game validation",
+  "reports": [
+    {
+      "id": "05-48-01",
+      "file": "05-48-01-Q4K.glb",
+      "sha256": "7abd4e2a226bbd84fde429b3715cb21f141ca68b35117191ae8b6e8172450fd1",
+      "triangles": 32557,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 168,
+      "source_status": "confirmed",
+      "bytes": 3306188
+    },
+    {
+      "id": "05-48-02",
+      "file": "05-48-02-Q4K.glb",
+      "sha256": "4d92df4d4532cd8b257af7ce564aec5fda18c59d3314f1b500ecb50803d3f388",
+      "triangles": 31729,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 162,
+      "source_status": "provisional",
+      "bytes": 3232008
+    },
+    {
+      "id": "05-30-01",
+      "file": "05-30-01-Q4K.glb",
+      "sha256": "4eab303e4b92912a0affdcb5d8177d186b494257a86a35e7d18e7235c4cab7e7",
+      "triangles": 36265,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 211,
+      "source_status": "provisional",
+      "bytes": 3675484
+    },
+    {
+      "id": "05-27-01",
+      "file": "05-27-01-Q4K.glb",
+      "sha256": "bd8afe2c16e3fde2f0f7f23f00ed71be607079d0f4416c4727c7a0e561cad52a",
+      "triangles": 25394,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 6,
+      "primitives": 150,
+      "source_status": "confirmed",
+      "bytes": 2728312
+    },
+    {
+      "id": "05-38-01",
+      "file": "05-38-01-Q4K.glb",
+      "sha256": "13d3d04089725c1bde0e5b10c65307914be5a7512f71c443faeb00455537489a",
+      "triangles": 31350,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 8,
+      "primitives": 175,
+      "source_status": "confirmed",
+      "bytes": 3197516
+    },
+    {
+      "id": "05-53-01",
+      "file": "05-53-01-Q4K.glb",
+      "sha256": "4dd38965cbbd00f58f1c8dc7938adeb02d18712cf895769863f9e66683bac78d",
+      "triangles": 25516,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 8,
+      "primitives": 161,
+      "source_status": "confirmed",
+      "bytes": 2680384
+    },
+    {
+      "id": "05-67-01",
+      "file": "05-67-01-Q4K.glb",
+      "sha256": "424f9efc46fcdb6e4ca32543611e5ac273978ffb5dc1e49e1fc4f221b6ada788",
+      "triangles": 19943,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 6,
+      "primitives": 134,
+      "source_status": "confirmed",
+      "bytes": 2213380
+    },
+    {
+      "id": "05-11-01",
+      "file": "05-11-01-Q4K.glb",
+      "sha256": "308f802e88ca7cced7803ec552a13d7ca21e037a1abcbc126ef2a8c055b0f62b",
+      "triangles": 18096,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 115,
+      "source_status": "confirmed",
+      "bytes": 1988820
+    },
+    {
+      "id": "05-10-01",
+      "file": "05-10-01-Q4K.glb",
+      "sha256": "8fe13b98742c02a876d5292be9b84af5138266adc06f9e40c8bb2088cd1a50d1",
+      "triangles": 18251,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 115,
+      "source_status": "confirmed",
+      "bytes": 1990760
+    },
+    {
+      "id": "05-10-03",
+      "file": "05-10-03-Q4K.glb",
+      "sha256": "3b2d4f478726214199530bbc7240a7b73f4a2ea266d08dbcb8c461ad92121312",
+      "triangles": 18176,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 112,
+      "source_status": "confirmed",
+      "bytes": 2014244
+    },
+    {
+      "id": "05-10-04",
+      "file": "05-10-04-Q4K.glb",
+      "sha256": "832a4691947a43ad54763d541f1349c1e8a5568c53d08aa02d04b935dd6ccff0",
+      "triangles": 17874,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 112,
+      "source_status": "confirmed",
+      "bytes": 1964896
+    },
+    {
+      "id": "05-59-01",
+      "file": "05-59-01-Q4K.glb",
+      "sha256": "f88cd831e64d8f464f75d72ade97d4d9d860c202db62df538a48335ae7fa231d",
+      "triangles": 20112,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 122,
+      "source_status": "confirmed",
+      "bytes": 2274628
+    },
+    {
+      "id": "05-59-02",
+      "file": "05-59-02-Q4K.glb",
+      "sha256": "e4473b96358f09daaa8850370cfa73886befb0efeaf8d8b0cee42e86d27c268c",
+      "triangles": 17488,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 107,
+      "source_status": "confirmed",
+      "bytes": 1897096
+    },
+    {
+      "id": "06-11-01",
+      "file": "06-11-01-Q4K.glb",
+      "sha256": "54837cb52ff8a2c514ee1f41caf6e2f1eb20ff3d4934992edec1a7c890cb6050",
+      "triangles": 18120,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 115,
+      "source_status": "confirmed",
+      "bytes": 1989424
+    },
+    {
+      "id": "06-30-01",
+      "file": "06-30-01-Q4K.glb",
+      "sha256": "c771012d1c7cc092b4cb0d9bfd79f3294a0f6aae81f18d711b8319d4e5bca6a7",
+      "triangles": 36940,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 216,
+      "source_status": "confirmed",
+      "bytes": 3734616
+    },
+    {
+      "id": "06-48-01",
+      "file": "06-48-01-Q4K.glb",
+      "sha256": "b3847c6e2667bb1327afca61e191a26458b337515d36dd272ba514047d8f7b1d",
+      "triangles": 31702,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 162,
+      "source_status": "provisional",
+      "bytes": 3230380
+    },
+    {
+      "id": "06-48-02",
+      "file": "06-48-02-Q4K.glb",
+      "sha256": "976e8ea21bbd24e6e0fdd76a53c766b540a9c09fa4aad36c3525162447799ac5",
+      "triangles": 32743,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 168,
+      "source_status": "confirmed",
+      "bytes": 3318044
+    },
+    {
+      "id": "05-83-01",
+      "file": "05-83-01-Q4K.glb",
+      "sha256": "73b8ddbed43b4aa1b960ee36abc25e2bfff5f791241406caad760527d9adcece",
+      "triangles": 60292,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 195,
+      "source_status": "confirmed",
+      "bytes": 36723476
+    },
+    {
+      "id": "05-83-09",
+      "file": "05-83-09-Q4K.glb",
+      "sha256": "a5e50fc5d7b9b627c63e3c5da07a82fbb94aec8d0cc7b4425c3ee6b55f74dc53",
+      "triangles": 56516,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 151,
+      "source_status": "confirmed",
+      "bytes": 4294172
+    },
+    {
+      "id": "05-83-10",
+      "file": "05-83-10-Q4K.glb",
+      "sha256": "291f883e657f1623d97c58482d2eec618050a8de49627a63c59905f038bb8fe0",
+      "triangles": 56594,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 151,
+      "source_status": "confirmed",
+      "bytes": 4299328
+    },
+    {
+      "id": "05-87-01",
+      "file": "05-87-01-Q4K.glb",
+      "sha256": "e3d120e201661ee0033357da94e9d6c7ec91521d4f16998b990cdfed01d9bf75",
+      "triangles": 19650,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 120,
+      "source_status": "confirmed-series",
+      "bytes": 2169340
+    },
+    {
+      "id": "05-87-02",
+      "file": "05-87-02-Q4K.glb",
+      "sha256": "4902f3448a437c3e673cd41b06332d180988c03b332c59811a695ca6777bc1ee",
+      "triangles": 19714,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 120,
+      "source_status": "confirmed-series",
+      "bytes": 2172976
+    },
+    {
+      "id": "05-82-01",
+      "file": "05-82-01-Q4K.glb",
+      "sha256": "356ee19c63cbf6c9bf55369e31fc290830ed82741beb06b8c4b8825019f52e6b",
+      "triangles": 18436,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 4,
+      "primitives": 115,
+      "source_status": "confirmed",
+      "bytes": 2016948
+    },
+    {
+      "id": "05-AB-KRAN",
+      "file": "05-AB-KRAN-Q4K.glb",
+      "sha256": "75ec86adc20809200ef3ce3fc58353ebd669557ced9a867fca8638e191a5abd1",
+      "triangles": 1386,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 0,
+      "primitives": 14,
+      "source_status": "provisional",
+      "bytes": 480364
+    },
+    {
+      "id": "05-AB-RUEST",
+      "file": "05-AB-RUEST-Q4K.glb",
+      "sha256": "0d179d08c885147a285173575328a8471d40e1d00d1e9d2de0ca65df9ebfdb7b",
+      "triangles": 5680,
+      "images": 3,
+      "image_dimensions": [
+        4096,
+        4096
+      ],
+      "wheel_pivots": 0,
+      "primitives": 20,
+      "source_status": "provisional",
+      "bytes": 924664
+    }
+  ]
+}
